@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 # Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -32,10 +32,10 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-from ml.src.preprocessing import load_and_preprocess
+from ml.src.pipeline.preprocessing import load_and_preprocess
 
 # Project directory paths
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 RAW_DATA_PATH = BASE_DIR / "data" / "raw" / "Student_Depression_Dataset.csv"
 OUTPUT_MODELS_DIR = BASE_DIR / "models" / "py"
 
@@ -231,7 +231,7 @@ def train_pipeline(skip_benchmark: bool = False) -> None:
 
     # 5. Verify live inference simulation
     print("\n--- Verifying Live Inference via Predictor ---")
-    from ml.src.predictor import DepressionPredictor
+    from ml.src.pipeline.predictor import DepressionPredictor
 
     predictor = DepressionPredictor(model_dir=OUTPUT_MODELS_DIR)
 

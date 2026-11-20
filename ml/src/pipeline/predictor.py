@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 # Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -15,7 +15,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from ml.src.preprocessing import (
+from ml.src.pipeline.preprocessing import (
     BINARY_YES_NO_MAP,
     FEATURE_COLUMNS,
     GENDER_MAP,
@@ -30,7 +30,7 @@ class DepressionPredictor:
     def __init__(self, model_dir: Optional[Union[Path, str]] = None) -> None:
         if model_dir is None:
             # Default to ml/models/py/
-            base_dir = Path(__file__).resolve().parent.parent
+            base_dir = Path(__file__).resolve().parent.parent.parent
             model_dir = base_dir / "models" / "py"
         else:
             model_dir = Path(model_dir)
