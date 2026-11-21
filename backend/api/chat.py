@@ -1,8 +1,8 @@
 """Chat and Conversational AI API Endpoints."""
 
 import uuid
-from typing import Any, Dict
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Any, Dict, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from backend.db.models import Conversation
@@ -88,13 +88,25 @@ def get_conversation_history(
 @router.post(
     "/new",
     summary="Create New Conversation Session",
-    description="Generates a new conversation ID for starting a clean consultation session.",
+    description="Generates and persists a new conversation ID for starting a clean consultation session.",
 )
-def create_new_session() -> Dict[str, str]:
-    """Generates a fresh UUID for starting a new chat session."""
+def create_new_session(
+    student_code: Optional[str] = Query(None, description="Optional Student ID / Code"),
+    db: Session = Depends(get_db),
+) -> Dict[str, str]:
+    """Generates a fresh UUID and initializes a conversation session in PostgreSQL."""
     new_id = str(uuid.uuid4())
+    conv = Conversation(
+        id=new_id,
+        student_code=student_code,
+        messages=[],
+        extracted_slots={},
+        status="active",
+    )
+    db.add(conv)
+    db.commit()
     return {
         "conversation_id": new_id,
-        "status": "ready",
+        "status": "active",
         "message": "New conversation session ready.",
     }
