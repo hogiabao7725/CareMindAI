@@ -9,6 +9,7 @@ Orchestrates:
 """
 
 import json
+import logging
 import os
 import sys
 import time
@@ -19,6 +20,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
@@ -36,6 +39,7 @@ from ml.src.chat.constants import (
     FACTOR_TOPIC_NAMES,
     SYSTEM_COUNSELOR_PROMPT,
 )
+from ml.src.chat.telemetry import observe, flush_telemetry
 from ml.src.chat.router import IntentRouter
 from ml.src.chat.schemas import (
     ChatTurnResponse,
@@ -67,6 +71,7 @@ class CareMindChatEngine:
         self.retriever = KnowledgeRetriever(api_key=self.api_key)
         self.predictor = DepressionPredictor()
 
+    @observe(name="CareMind Chat Pipeline")
     def process_message(
         self,
         user_message: str,
@@ -154,6 +159,7 @@ class CareMindChatEngine:
             flag_modified(conv, "extracted_slots")
             db.commit()
 
+            flush_telemetry()
             return turn_response
 
         except Exception as e:
@@ -274,23 +280,21 @@ class CareMindChatEngine:
         user_message: str,
         is_first_turn: bool = True,
     ) -> ChatTurnResponse:
-        """Handles greetings warmly: welcome message on first turn, appreciative acknowledgment later."""
-        if is_first_turn:
-            greeting_msg = (
-                "Chào bạn nhé! Mình là CareMindAI – người bạn đồng hành sức khỏe tinh thần của sinh viên VKU. "
-                "Dạo này việc học tập và cuộc sống ở trường của bạn thế nào? "
-                "Nếu có bất kỳ áp lực, chuyện bài vở đồ án, hay chỉ đơn giản là muốn trút bớt tâm sự, mình luôn ở đây lắng nghe bạn nè!"
-            )
-        else:
-            greeting_msg = (
-                "Không có chi đâu nè! Mình luôn ở đây sẵn sàng lắng nghe và đồng hành cùng bạn. "
-                "Bất cứ khi nào bạn thấy mệt mỏi, cần giải tỏa áp lực hay muốn hỏi gì, cứ nhắn cho mình nhé. "
-                "Chúc bạn một ngày thật bình an và nhẹ nhõm!"
-            )
+        """Handles greetings, gratitude, farewells, and brief acknowledgments contextually via Gemini."""
+        prompt = (
+            f"Sinh viên trường VKU vừa gửi tin nhắn: \"{user_message}\"\n\n"
+            f"NHIỆM VỤ CỦA BẠN (PHẢN HỒI GIAO TIẾP TỰ NHIÊN, 2-3 CÂU):\n"
+            f"- Nếu là LỜI CHÀO MỞ ĐẦU (ví dụ 'chào', 'hello'): Ấm áp chào đón, giới thiệu ngắn gọn bạn là CareMindAI – người bạn đồng hành sức khỏe tinh thần của sinh viên VKU, và hỏi thăm xem hôm nay ngày của bạn ấy thế nào.\n"
+            f"- Nếu là LỜI CẢM ƠN HOẶC TẠM BIỆT (ví dụ 'cảm ơn bot', 'tạm biệt', 'bye'): Bày tỏ niềm vui chân thành vì được đồng hành cùng bạn ấy, chúc bạn một ngày/buổi tối bình an và nhắc bạn cứ quay lại bất cứ lúc nào.\n"
+            f"- Nếu chỉ là LỜI XÁC NHẬN / ĐỒNG Ý NGẮN ('dạ', 'vâng ạ', 'ok'): Nhẹ nhàng lắng nghe và khích lệ bạn ấy cứ thong thả chia sẻ tiếp bất kỳ điều gì đang bận lòng.\n"
+            f"Hãy giữ giọng điệu ân cần, chân thành của một người bạn đồng hành VKU."
+        )
+
+        reply_text = self._generate_llm(prompt)
 
         return ChatTurnResponse(
             conversation_id=conv.id,
-            message=greeting_msg,
+            message=reply_text,
             intent=IntentType.GREETING,
         )
 
@@ -331,7 +335,7 @@ class CareMindChatEngine:
                 "CGPA": 7.7,
                 **existing_slots,
             }
-            prediction_res = self.predictor.predict(model_inputs)
+            prediction_res = self._run_risk_assessment(model_inputs)
             risk_score = prediction_res["risk_score"]
             risk_pct = prediction_res["risk_percentage"]
             verdict = prediction_res["verdict"]
@@ -514,8 +518,14 @@ class CareMindChatEngine:
         # Default fallback if student is generally healthy
         return top_factors[:3] if top_factors else ["Academic Pressure"]
 
-    def _generate_llm(self, prompt: str) -> str:
-        """Calls gemini-3.5-flash-lite to generate an empathetic response."""
+    @observe(name="Depression Risk Assessment (ML)")
+    def _run_risk_assessment(self, model_inputs: Dict[str, Any]) -> Dict[str, Any]:
+        """Runs trained LightGBM/XGBoost model to assess student depression risk."""
+        return self.predictor.predict(model_inputs)
+
+    @observe(name="Counselor Response Generation (LLM)", as_type="generation")
+    def _generate_llm(self, prompt: str, max_retries: int = 2) -> str:
+        """Calls gemini-3.5-flash-lite to generate an empathetic response with auto-retry."""
         payload = {
             "system_instruction": {"parts": [{"text": SYSTEM_COUNSELOR_PROMPT}]},
             "contents": [{"parts": [{"text": prompt}]}],
@@ -525,31 +535,41 @@ class CareMindChatEngine:
             },
         }
 
-        try:
-            resp = requests.post(
-                self.endpoint_url,
-                json=payload,
-                headers={"Content-Type": "application/json"},
-                timeout=20,
-            )
-            if resp.status_code == 200:
-                resp_json = resp.json()
-                candidates = resp_json.get("candidates", [])
-                if candidates and "content" in candidates[0]:
-                    parts = candidates[0]["content"].get("parts", [])
-                    if parts and "text" in parts[0]:
-                        return parts[0]["text"].strip()
-                return (
-                    "Mình luôn ở đây để lắng nghe bạn. Bạn hãy hít một hơi thật sâu và kể thêm cho mình nghe nhé!"
+        for attempt in range(max_retries):
+            try:
+                resp = requests.post(
+                    self.endpoint_url,
+                    json=payload,
+                    headers={"Content-Type": "application/json"},
+                    timeout=25,
                 )
-            else:
-                return (
-                    "Mình luôn ở đây để lắng nghe bạn. Bạn hãy hít một hơi thật sâu và kể thêm cho mình nghe nhé!"
-                )
-        except Exception:
-            return (
-                "Mình luôn ở đây bên bạn. Bạn hãy hít thở thật chậm và chia sẻ thêm cho mình biết nhé!"
-            )
+                if resp.status_code == 200:
+                    resp_json = resp.json()
+                    candidates = resp_json.get("candidates", [])
+                    if candidates and "content" in candidates[0]:
+                        parts = candidates[0]["content"].get("parts", [])
+                        if parts and "text" in parts[0]:
+                            return parts[0]["text"].strip()
+                    logger.warning("[Gemini_Response] Status 200 but candidate text missing.")
+                    break
+                elif resp.status_code == 429:
+                    wait_sec = (attempt + 1) * 2.5
+                    logger.warning(
+                        f"[Generator Rate Limit] 429 on Gemini. Retrying in {wait_sec}s (attempt {attempt + 1}/{max_retries})..."
+                    )
+                    time.sleep(wait_sec)
+                else:
+                    logger.error(f"[Generator Gemini Error] {resp.status_code}: {resp.text[:200]}")
+                    if attempt < max_retries - 1:
+                        time.sleep(1.5)
+            except requests.RequestException as e:
+                logger.warning(f"[Generator Network Exception] {e}. Attempt {attempt + 1}/{max_retries}")
+                if attempt < max_retries - 1:
+                    time.sleep(2.0)
+
+        return (
+            "Mình luôn ở đây để lắng nghe bạn. Bạn hãy hít một hơi thật sâu và kể thêm cho mình nghe nhé!"
+        )
 
 
 def main() -> None:

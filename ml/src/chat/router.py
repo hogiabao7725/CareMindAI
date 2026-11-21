@@ -9,10 +9,14 @@ to accurately triage student incoming messages into:
 """
 
 import json
+import logging
 import os
+import time
 from typing import Any, Dict, List, Optional
 import requests
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
 
 from ml.src.chat.constants import (
     ANALYSIS_JSON_SCHEMA,
@@ -26,6 +30,7 @@ from ml.src.chat.schemas import (
     IntentAnalysisOutput,
     IntentType,
 )
+from ml.src.chat.telemetry import observe
 
 load_dotenv()
 
@@ -41,13 +46,9 @@ class IntentRouter:
             f"?key={self.api_key}"
         )
 
-    def analyze(
-        self,
-        current_message: str,
-        conversation_history: Optional[List[Dict[str, str]]] = None,
-    ) -> IntentAnalysisOutput:
-        """Analyzes student message, classifying intent and extracting actionable slots."""
-        # 1. Quick Emergency Keyword Guardrail (Zero-latency safety check for direct & implicit crisis)
+    @observe(name="Crisis & Safety Check")
+    def check_safety_guardrail(self, current_message: str) -> Optional[IntentAnalysisOutput]:
+        """Zero-latency safety check for direct & implicit crisis keywords."""
         msg_lower = current_message.lower()
         for kw in CRISIS_GUARDRAIL_KEYWORDS:
             if kw in msg_lower:
@@ -57,8 +58,15 @@ class IntentRouter:
                     core_concern="Khủng hoảng tâm lý cấp tính, cần hỗ trợ khẩn cấp",
                     new_slots=ExtractedStudentSlots(suicidal_thoughts=1),
                 )
+        return None
 
-        # 2. Call Gemini API with Structured Output Schema
+    @observe(name="Intent & Factor Extraction")
+    def extract_intent_and_factors(
+        self,
+        current_message: str,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+    ) -> IntentAnalysisOutput:
+        """Calls Gemini API with Structured Output Schema to triage intent and lifestyle factors."""
         if not self.api_key or self.api_key == "your_gemini_api_key_here":
             return self._fallback_rule_based(current_message)
 
@@ -69,8 +77,18 @@ class IntentRouter:
                 self.endpoint_url,
                 json=prompt_payload,
                 headers={"Content-Type": "application/json"},
-                timeout=15,
+                timeout=20,
             )
+            # Lightweight 1-time retry on transient 429 / 503 errors
+            if resp.status_code in (429, 503):
+                time.sleep(2.5)
+                resp = requests.post(
+                    self.endpoint_url,
+                    json=prompt_payload,
+                    headers={"Content-Type": "application/json"},
+                    timeout=20,
+                )
+
             if resp.status_code == 200:
                 resp_json = resp.json()
                 candidates = resp_json.get("candidates", [])
@@ -118,10 +136,23 @@ class IntentRouter:
                     new_slots=ExtractedStudentSlots(**raw_slots),
                 )
             else:
+                logger.warning(f"[Router API] Error {resp.status_code}: {resp.text[:120]}")
                 return self._fallback_rule_based(current_message)
 
-        except Exception:
+        except Exception as e:
+            logger.warning(f"[Router API Exception] {e}")
             return self._fallback_rule_based(current_message)
+
+    def analyze(
+        self,
+        current_message: str,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+    ) -> IntentAnalysisOutput:
+        """Analyzes student message, first checking safety guardrail, then extracting intent and factors."""
+        emergency_output = self.check_safety_guardrail(current_message)
+        if emergency_output:
+            return emergency_output
+        return self.extract_intent_and_factors(current_message, conversation_history)
 
     def _build_prompt_payload(
         self,
@@ -167,11 +198,11 @@ class IntentRouter:
                 new_slots=ExtractedStudentSlots(),
             )
 
-        # Check Greeting
-        if any(msg_lower.strip().startswith(g) for g in GREETING_KEYWORDS) and len(message.split()) <= 4:
+        # Check Greeting & Gratitude
+        if any(g in msg_lower for g in ["cảm ơn", "thanks", "chào", "hello", "hi", "tạm biệt", "bye", "ok", "vâng ạ"]):
             return IntentAnalysisOutput(
                 intent=IntentType.GREETING,
-                core_concern="Chào hỏi xã giao",
+                core_concern="Chào hỏi / Cảm ơn xã giao",
                 is_emergency=False,
                 new_slots=ExtractedStudentSlots(),
             )

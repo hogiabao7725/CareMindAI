@@ -29,6 +29,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 from backend.db.models import KnowledgeChunk
 from backend.db.session import SessionLocal
 from ml.src.rag.ingestion import GeminiEmbedder
+from ml.src.chat.telemetry import observe
 
 
 def compute_cosine_similarity(v1: List[float], v2: List[float]) -> float:
@@ -56,6 +57,7 @@ class KnowledgeRetriever:
         vectors = self.embedder.embed_batch([query_text], batch_size=1, delay_seconds=0.0)
         return vectors[0]
 
+    @observe(name="Campus Knowledge Retrieval (RAG)")
     def retrieve_by_semantic(
         self,
         query: str,
@@ -115,6 +117,7 @@ class KnowledgeRetriever:
         finally:
             db.close()
 
+    @observe(name="Prescriptive Knowledge Retrieval (RAG)")
     def retrieve_by_factors(
         self,
         factors: List[str],
