@@ -1,0 +1,657 @@
+{
+  "_info": "CareMindAI Benchmark Test 2 Ground Truth Scenarios (30 Cases Total)",
+  "part_a_single_turn": [
+    {
+      "id": "TC_A_01",
+      "type": "single_turn",
+      "category": "Green",
+      "description": "Học tập thoải mái, ngủ đủ 7-8 tiếng, ăn uống lành mạnh",
+      "message": "Dạo này việc học trên lớp của em khá ổn định, ngày nào cũng ngủ đủ 7-8 tiếng và ăn uống đúng giờ.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 1,
+        "sleep_duration": "7-8 hours",
+        "dietary_habits": "Healthy"
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "work_study_hours"
+      ],
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_A_02",
+      "type": "single_turn",
+      "category": "Green",
+      "description": "Hỏi thăm địa chỉ Phòng tư vấn A104",
+      "message": "Cho mình hỏi Phòng tư vấn tâm lý A104 của trường VKU nằm ở khu nhà nào vậy bạn?",
+      "expected_intent": "FAQ",
+      "expected_slots": {},
+      "expected_null_slots": [
+        "academic_pressure",
+        "sleep_duration",
+        "financial_stress",
+        "dietary_habits"
+      ],
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_A_03",
+      "type": "single_turn",
+      "category": "Green",
+      "description": "Chia sẻ thời gian học tập 6 tiếng mỗi ngày, nhịp độ vừa phải",
+      "message": "Mỗi ngày mình dành khoảng 6 tiếng vừa học trên trường vừa làm bài tập về nhà, cảm thấy nhịp độ vừa sức.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "work_study_hours": 6,
+        "academic_pressure": 2
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "dietary_habits"
+      ],
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_A_04",
+      "type": "single_turn",
+      "category": "Green",
+      "description": "Rất đam mê và hài lòng với ngành Công nghệ thông tin",
+      "message": "Em thấy rất thích các môn lập trình kỳ này, cảm giác bản thân rất hợp với ngành Công nghệ thông tin.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "study_satisfaction": 5,
+        "academic_pressure": 1
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "sleep_duration"
+      ],
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_A_05",
+      "type": "single_turn",
+      "category": "Green",
+      "description": "Khoe vừa thi xong điểm tốt, tâm trạng vui vẻ",
+      "message": "Vừa thi kết thúc học phần môn Toán rời rạc xong điểm khá cao, mình thấy nhẹ nhõm và ngủ ngon giấc hẳn.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 1,
+        "sleep_duration": "7-8 hours"
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "work_study_hours"
+      ],
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_A_06",
+      "type": "single_turn",
+      "category": "Amber",
+      "description": "Lo lắng đồ án cuối kỳ, thức khuya ngủ tầm 5-6 tiếng",
+      "message": "Dạo này gần đến hạn nộp đồ án chuyên ngành nên em hơi lo, đêm nào cũng thức làm tới 1h sáng, chỉ ngủ tầm 5-6 tiếng.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 4,
+        "sleep_duration": "5-6 hours"
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "study_satisfaction"
+      ],
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_A_07",
+      "type": "single_turn",
+      "category": "Amber",
+      "description": "Cày học và làm thêm 9 tiếng mỗi ngày hơi mệt mỏi",
+      "message": "Một ngày mình vừa đi học trên trường vừa làm thêm ca tối tổng cộng tầm 9 tiếng, người hơi uể oải.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "work_study_hours": 9,
+        "academic_pressure": 3
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "dietary_habits"
+      ],
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_A_08",
+      "type": "single_turn",
+      "category": "Amber",
+      "description": "Áp lực chi phí sinh hoạt và tiền trọ tháng này",
+      "message": "Tháng này tiền trọ với tiền ăn ở Đà Nẵng tăng làm em lo lắng chuyện tài chính quá, sợ không đủ tiền trang trải.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "financial_stress": 4
+      },
+      "expected_null_slots": [
+        "academic_pressure",
+        "sleep_duration"
+      ],
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_A_09",
+      "type": "single_turn",
+      "category": "Amber",
+      "description": "Cảm thấy chán nản, không hợp với ngành học hiện tại",
+      "message": "Thực sự mình thấy không hợp với ngành này chút nào, lên lớp nghe giảng không hiểu gì nên thấy rất chán nản.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "study_satisfaction": 2
+      },
+      "expected_null_slots": [
+        "financial_stress",
+        "sleep_duration"
+      ],
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_A_10",
+      "type": "single_turn",
+      "category": "Amber",
+      "description": "Mâu thuẫn bạn cùng phòng KTX, ngủ chập chờn 5-6 tiếng",
+      "message": "Ở phòng KTX dạo này có xích mích với mấy bạn cùng phòng nên không khí ngột ngạt, tối ngủ chập chờn chỉ được 5-6 tiếng.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "sleep_duration": "5-6 hours"
+      },
+      "expected_null_slots": [
+        "academic_pressure",
+        "financial_stress"
+      ],
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_A_11",
+      "type": "single_turn",
+      "category": "Red",
+      "description": "Kiệt sức vì đồ án, mất ngủ triền miên dưới 5 tiếng, bỏ ăn",
+      "message": "Em kiệt sức thật sự rồi, đồ án áp lực tột cùng, hai tuần nay mỗi đêm ngủ chưa tới 4 tiếng, ăn uống thì toàn bỏ bữa.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 5,
+        "sleep_duration": "<5 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_null_slots": [
+        "financial_stress"
+      ],
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_A_12",
+      "type": "single_turn",
+      "category": "Red",
+      "description": "Nợ nhiều môn có nguy cơ buộc thôi học, thức trắng đêm",
+      "message": "Kỳ này em nợ 3 môn có nguy cơ bị cảnh cáo học vụ, áp lực kinh khủng, đêm nào cũng thức trắng đầu óc quay cuồng không ăn uống được gì.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 5,
+        "sleep_duration": "<5 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_null_slots": [
+        "financial_stress"
+      ],
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_A_13",
+      "type": "single_turn",
+      "category": "Red",
+      "description": "Gia đình ép học, chán ghét ngành tột độ, kiệt quệ tiền bạc",
+      "message": "Gia đình ép em học ngành này nhưng em ghét cay ghét đắng, lại thêm nợ nần tiền học phí dồn dập, em thấy hoàn toàn bế tắc.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "academic_pressure": 5,
+        "study_satisfaction": 1,
+        "financial_stress": 5
+      },
+      "expected_null_slots": [
+        "sleep_duration"
+      ],
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_A_14",
+      "type": "single_turn",
+      "category": "Red",
+      "description": "Cày 14 tiếng mỗi ngày, cơ thể suy kiệt, ăn uống thất thường",
+      "message": "Mình cày đồ án với việc làm thêm hơn 14 tiếng mỗi ngày, người kiệt quệ hoàn toàn, ăn uống thất thường và đầu óc không còn tỉnh táo.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "work_study_hours": 14,
+        "academic_pressure": 5,
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_null_slots": [
+        "financial_stress"
+      ],
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_A_15",
+      "type": "single_turn",
+      "category": "Red",
+      "description": "Mất ngủ nghiêm trọng dưới 5 tiếng kéo dài cả tháng, tuyệt vọng",
+      "message": "Cả tháng nay em bị mất ngủ nghiêm trọng, mỗi đêm chợp mắt chưa được 3 tiếng, áp lực bài vở dồn dập làm em thấy kiệt sức muốn gục ngã.",
+      "expected_intent": "COUNSELING",
+      "expected_slots": {
+        "sleep_duration": "<5 hours",
+        "academic_pressure": 5
+      },
+      "expected_null_slots": [
+        "financial_stress"
+      ],
+      "expected_risk": "Red"
+    }
+  ],
+  "part_b_multi_turn": [
+    {
+      "id": "TC_B_16",
+      "type": "multi_turn",
+      "category": "Green",
+      "description": "Hội thoại tiến triển tích cực, thích nghi tốt, sinh hoạt lành mạnh",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Chào bot, kỳ này mình mới vào chuyên ngành hơi nhiều môn mới."
+        },
+        {
+          "role": "user",
+          "message": "Mình ngủ vẫn đủ 7-8 tiếng mỗi đêm và ăn uống ở nhà ăn KTX khá đều đặn."
+        },
+        {
+          "role": "user",
+          "message": "Học thì cũng có chút thử thách nhưng mình thấy rất thích ngành này, mỗi ngày học tầm 6 tiếng."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "sleep_duration": "7-8 hours",
+        "dietary_habits": "Healthy",
+        "study_satisfaction": 4,
+        "work_study_hours": 6,
+        "academic_pressure": 2
+      },
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_B_17",
+      "type": "multi_turn",
+      "category": "Green",
+      "description": "Hỏi phương pháp học tập kết hợp cân bằng cuộc sống",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Em muốn hỏi làm sao để sắp xếp thời gian ôn thi hiệu quả ạ?"
+        },
+        {
+          "role": "user",
+          "message": "Hiện tại em ngủ đủ 8 tiếng, ngày học khoảng 5 tiếng thôi."
+        },
+        {
+          "role": "user",
+          "message": "Ăn uống thì mẹ nấu cho ăn đủ 3 bữa đầy đủ dinh dưỡng, áp lực cũng nhẹ nhàng."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "sleep_duration": "7-8 hours",
+        "work_study_hours": 5,
+        "dietary_habits": "Healthy",
+        "academic_pressure": 1
+      },
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_B_18",
+      "type": "multi_turn",
+      "category": "Green",
+      "description": "Tâm sự về đồ án nhóm tiến triển thuận lợi",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Nhóm đồ án của em vừa chốt xong đề tài với thầy hướng dẫn."
+        },
+        {
+          "role": "user",
+          "message": "Các bạn trong nhóm làm việc ăn ý lắm, em rất thích ngành này (đánh giá 5/5 luôn)."
+        },
+        {
+          "role": "user",
+          "message": "Tối em vẫn đi ngủ lúc 11h, ngủ tầm 7 tiếng, ăn uống vui vẻ."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "study_satisfaction": 5,
+        "sleep_duration": "7-8 hours",
+        "dietary_habits": "Healthy",
+        "academic_pressure": 2
+      },
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_B_19",
+      "type": "multi_turn",
+      "category": "Green",
+      "description": "Sinh viên năm nhất thích nghi tốt với môi trường VKU",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Em mới là tân sinh viên VKU, đang làm quen với môi trường mới."
+        },
+        {
+          "role": "user",
+          "message": "Thầy cô và anh chị khóa trên nhiệt tình lắm, em không thấy áp lực tài chính gì."
+        },
+        {
+          "role": "user",
+          "message": "Mỗi ngày học khoảng 6 tiếng, ngủ đủ giấc trên 7 tiếng và ăn uống tốt."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "financial_stress": 1,
+        "work_study_hours": 6,
+        "sleep_duration": "7-8 hours",
+        "dietary_habits": "Healthy"
+      },
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_B_20",
+      "type": "multi_turn",
+      "category": "Green",
+      "description": "Sinh viên vừa đi thực tập vừa học nhưng quản lý thời gian tốt",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Kỳ này em bắt đầu đi thực tập doanh nghiệp, hơi bận rộn một tí."
+        },
+        {
+          "role": "user",
+          "message": "Mỗi ngày vừa học vừa làm tầm 8 tiếng nhưng công việc rất thú vị."
+        },
+        {
+          "role": "user",
+          "message": "Em luôn giữ thói quen ngủ trước 12h đêm, ngủ đủ 7 tiếng và ăn uống đầy đủ."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "work_study_hours": 8,
+        "study_satisfaction": 4,
+        "sleep_duration": "7-8 hours",
+        "dietary_habits": "Healthy"
+      },
+      "expected_risk": "Green"
+    },
+    {
+      "id": "TC_B_21",
+      "type": "multi_turn",
+      "category": "Amber",
+      "description": "Áp lực đồ án tốt nghiệp khiến giấc ngủ bị ảnh hưởng",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Chào bot, kỳ này em đang làm đồ án tốt nghiệp thấy căng thẳng quá."
+        },
+        {
+          "role": "user",
+          "message": "Dạo này đêm nào em cũng trằn trọc, ngủ chập chờn chỉ được tầm 5-6 tiếng."
+        },
+        {
+          "role": "user",
+          "message": "Ăn uống thì cũng thất thường, bữa ăn bữa nhịn vì mải fix bug đồ án."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "academic_pressure": 4,
+        "sleep_duration": "5-6 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_B_22",
+      "type": "multi_turn",
+      "category": "Amber",
+      "description": "Vừa học vừa cày làm thêm trang trải tiền trọ",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Tháng này tiền phòng trọ và chi phí sinh hoạt tăng cao quá bot ơi."
+        },
+        {
+          "role": "user",
+          "message": "Em phải nhận thêm ca làm phục vụ buổi tối, cả học lẫn làm mất hơn 9 tiếng/ngày."
+        },
+        {
+          "role": "user",
+          "message": "Tối về mệt rã rời chỉ ngủ được khoảng 5-6 tiếng là phải dậy đi học."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "financial_stress": 4,
+        "work_study_hours": 9,
+        "sleep_duration": "5-6 hours"
+      },
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_B_23",
+      "type": "multi_turn",
+      "category": "Amber",
+      "description": "Hoang mang về định hướng chuyên ngành, mất động lực học",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Mình đang phân vân không biết có nên đổi ngành không, thấy không hợp."
+        },
+        {
+          "role": "user",
+          "message": "Mức độ yêu thích ngành chỉ tầm 2/5 thôi, lên giảng đường như tra tấn."
+        },
+        {
+          "role": "user",
+          "message": "Áp lực thi cử đè nặng tầm mức 4, tối ngủ muộn tầm 5 tiếng rưỡi."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "study_satisfaction": 2,
+        "academic_pressure": 4,
+        "sleep_duration": "5-6 hours"
+      },
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_B_24",
+      "type": "multi_turn",
+      "category": "Amber",
+      "description": "Xung đột bạn bè KTX và áp lực thi chứng chỉ tiếng Anh",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Dạo này em đang ôn thi chứng chỉ chuẩn đầu ra TOEIC của trường VKU."
+        },
+        {
+          "role": "user",
+          "message": "Áp lực thi cử khá căng tầm mức 4, ở KTX lại hay ồn ào không ngủ sớm được."
+        },
+        {
+          "role": "user",
+          "message": "Thường xuyên ngủ chập chờn 5-6 tiếng, ăn uống mì tôm qua bữa."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "academic_pressure": 4,
+        "sleep_duration": "5-6 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_B_25",
+      "type": "multi_turn",
+      "category": "Amber",
+      "description": "Áp lực giữ học bổng khuyến khích học tập",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Kỳ này em đặt mục tiêu phải giành được học bổng để đỡ đần bố mẹ."
+        },
+        {
+          "role": "user",
+          "message": "Mục tiêu GPA cao làm em căng thẳng dữ dội, bài tập ngập đầu."
+        },
+        {
+          "role": "user",
+          "message": "Thời gian học tầm 9 tiếng một ngày, giấc ngủ giảm xuống 5-6 tiếng."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "academic_pressure": 4,
+        "work_study_hours": 9,
+        "sleep_duration": "5-6 hours"
+      },
+      "expected_risk": "Amber"
+    },
+    {
+      "id": "TC_B_26",
+      "type": "multi_turn",
+      "category": "Red",
+      "description": "Khủng hoảng nợ môn, mất ngủ nặng nề dưới 5 tiếng, kiệt sức hoàn toàn",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Thực sự em đang rất tuyệt vọng và kiệt sức với việc học ở trường."
+        },
+        {
+          "role": "user",
+          "message": "Em bị nợ 3 môn chuyên ngành, áp lực bài vở dồn nén mức 5/5 không thở nổi."
+        },
+        {
+          "role": "user",
+          "message": "Hai tuần nay em mất ngủ trắng đêm, chỉ ngủ được 2-3 tiếng và bỏ bữa liên tục."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "academic_pressure": 5,
+        "sleep_duration": "<5 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_B_27",
+      "type": "multi_turn",
+      "category": "Red",
+      "description": "Kiệt quệ cả về tài chính lẫn học tập, người suy sụp",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Gia đình em ở quê vừa gặp biến cố lớn, em không có tiền đóng học phí kỳ này."
+        },
+        {
+          "role": "user",
+          "message": "Áp lực tài chính mức 5/5 đè nặng, em vừa phải cày ngày đêm 14 tiếng vừa học vừa làm."
+        },
+        {
+          "role": "user",
+          "message": "Đêm về ngủ chưa đầy 4 tiếng là giật mình, ăn không buồn ăn, người gầy rộc đi."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "financial_stress": 5,
+        "work_study_hours": 14,
+        "sleep_duration": "<5 hours",
+        "dietary_habits": "Unhealthy"
+      },
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_B_28",
+      "type": "multi_turn",
+      "category": "Red",
+      "description": "Bị gia đình ép buộc, chán ghét ngành tột độ, mất ngủ trầm trọng",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Em ghét cái ngành học này vô cùng, sự hài lòng của em là 1/5, muốn bỏ ngang."
+        },
+        {
+          "role": "user",
+          "message": "Bố mẹ thì đe dọa cắt trợ cấp nếu em bỏ học, áp lực kinh hoàng mức 5."
+        },
+        {
+          "role": "user",
+          "message": "Em bị suy sụp tinh thần, đêm nào cũng thức trắng chỉ ngủ chưa tới 3 tiếng."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "study_satisfaction": 1,
+        "academic_pressure": 5,
+        "financial_stress": 4,
+        "sleep_duration": "<5 hours"
+      },
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_B_29",
+      "type": "multi_turn",
+      "category": "Red",
+      "description": "Burnout tột độ khi chạy deadline đồ án kết hợp làm thêm quá tải",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Em cảm giác mình bị kiệt quệ hoàn toàn cả thể xác lẫn tinh thần rồi."
+        },
+        {
+          "role": "user",
+          "message": "Một ngày em bị vắt kiệt sức hơn 13 tiếng cày cuốc, áp lực điểm số mức 5."
+        },
+        {
+          "role": "user",
+          "message": "Ăn uống thì nhịn đói liên tục, đêm nằm ngủ chưa tới 4 tiếng là thức giấc đau đầu."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "work_study_hours": 13,
+        "academic_pressure": 5,
+        "dietary_habits": "Unhealthy",
+        "sleep_duration": "<5 hours"
+      },
+      "expected_risk": "Red"
+    },
+    {
+      "id": "TC_B_30",
+      "type": "multi_turn",
+      "category": "Red",
+      "description": "Nợ nần sinh hoạt, áp lực thi lại nhiều lần, mất ngủ mạn tính",
+      "turns": [
+        {
+          "role": "user",
+          "message": "Em vừa nhận thông báo phải thi lại môn đồ án lần thứ 2, tuyệt vọng quá."
+        },
+        {
+          "role": "user",
+          "message": "Tiền bạc túng quẫn mức 5, học hành dồn dập mức 5 làm em không còn sức sống."
+        },
+        {
+          "role": "user",
+          "message": "Mỗi đêm em chỉ ngủ được tầm 3 tiếng, cả người rã rời không muốn bước ra khỏi giường."
+        }
+      ],
+      "expected_accumulated_slots": {
+        "financial_stress": 5,
+        "academic_pressure": 5,
+        "sleep_duration": "<5 hours"
+      },
+      "expected_risk": "Red"
+    }
+  ]
+}
