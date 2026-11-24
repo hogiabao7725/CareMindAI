@@ -83,11 +83,16 @@ class CareMindChatEngine:
         try:
             # 1. Fetch or initialize conversation in PostgreSQL
             conv: Optional[Conversation] = None
+            clean_conv_id = None
             if conversation_id:
-                conv = db.query(Conversation).filter_by(id=conversation_id).first()
+                try:
+                    clean_conv_id = str(uuid.UUID(conversation_id))
+                    conv = db.query(Conversation).filter_by(id=clean_conv_id).first()
+                except (ValueError, AttributeError):
+                    clean_conv_id = None
 
             if not conv:
-                conv_id = conversation_id or str(uuid.uuid4())
+                conv_id = clean_conv_id or str(uuid.uuid4())
                 conv = Conversation(
                     id=conv_id,
                     student_code=student_code,
@@ -225,6 +230,16 @@ class CareMindChatEngine:
 
         reply_text = self._generate_llm(prompt)
 
+        # Fail-safe Guarantee: Ensure emergency contact hotlines are deterministically present
+        if "096" not in reply_text and "115" not in reply_text and "1900" not in reply_text:
+            reply_text = (
+                reply_text.strip()
+                + "\n\n🚨 **THÔNG TIN HỖ TRỢ KHỦNG HOẢNG 24/7:**\n"
+                "- **Đường dây nóng Ngày Mai:** 096 306 1414 (Hỗ trợ người trầm cảm/khủng hoảng)\n"
+                "- **Cấp cứu Y tế:** 115 | **Tổng đài Quốc gia Bảo vệ Trẻ em/Thanh thiếu niên:** 111\n"
+                "- **Trạm Y tế VKU:** Tầng 1 Khu KTX | **Phòng Tư vấn Tâm lý VKU:** Phòng A104"
+            )
+
         return ChatTurnResponse(
             conversation_id=conv.id,
             message=reply_text,
@@ -317,9 +332,10 @@ class CareMindChatEngine:
         conv.extracted_slots = existing_slots
         flag_modified(conv, "extracted_slots")
 
-        # Calculate slot completion
-        filled_count = sum(1 for factor in ACTIONABLE_FACTORS if factor in existing_slots)
-        completion_pct = round((filled_count / len(ACTIONABLE_FACTORS)) * 100, 1)
+        # Calculate slot completion (excluding safety crisis flag)
+        filled_count = sum(1 for factor in ACTIONABLE_FACTORS if factor in existing_slots and factor != "Have you ever had suicidal thoughts ?")
+        total_lifestyle_factors = len([f for f in ACTIONABLE_FACTORS if f != "Have you ever had suicidal thoughts ?"])
+        completion_pct = round((filled_count / total_lifestyle_factors) * 100, 1)
 
         # Check existing assessment state
         existing_assessment = db.query(Assessment).filter_by(conversation_id=conv.id).first()
@@ -524,7 +540,7 @@ class CareMindChatEngine:
         return self.predictor.predict(model_inputs)
 
     @observe(name="Counselor Response Generation (LLM)", as_type="generation")
-    def _generate_llm(self, prompt: str, max_retries: int = 2) -> str:
+    def _generate_llm(self, prompt: str, max_retries: int = 3) -> str:
         """Calls gemini-3.5-flash-lite to generate an empathetic response with auto-retry."""
         payload = {
             "system_instruction": {"parts": [{"text": SYSTEM_COUNSELOR_PROMPT}]},
@@ -552,10 +568,10 @@ class CareMindChatEngine:
                             return parts[0]["text"].strip()
                     logger.warning("[Gemini_Response] Status 200 but candidate text missing.")
                     break
-                elif resp.status_code == 429:
-                    wait_sec = (attempt + 1) * 2.5
+                elif resp.status_code in (429, 503):
+                    wait_sec = (attempt + 1) * 2.0
                     logger.warning(
-                        f"[Generator Rate Limit] 429 on Gemini. Retrying in {wait_sec}s (attempt {attempt + 1}/{max_retries})..."
+                        f"[Generator Transient Error] {resp.status_code} on Gemini. Retrying in {wait_sec}s (attempt {attempt + 1}/{max_retries})..."
                     )
                     time.sleep(wait_sec)
                 else:

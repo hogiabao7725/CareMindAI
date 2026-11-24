@@ -187,6 +187,11 @@ class IntentRouter:
 
     def _fallback_rule_based(self, message: str) -> IntentAnalysisOutput:
         """High-speed local regex/keyword fallback if API is unavailable."""
+        # Safety Check First
+        guardrail = self.check_safety_guardrail(message)
+        if guardrail:
+            return guardrail
+
         msg_lower = message.lower()
 
         # Check FAQ patterns

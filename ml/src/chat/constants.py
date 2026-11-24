@@ -37,6 +37,12 @@ CRISIS_GUARDRAIL_KEYWORDS = [
     "chết đi cho rồi",
     "nhảy cầu",
     "cắt cổ tay",
+    "cắt tay",
+    "rạch tay",
+    "uống thuốc ngủ",
+    "vỉ thuốc ngủ",
+    "uống cả vỉ",
+    "thuốc ngủ",
     # Implicit / Metaphorical Vietnamese expressions
     "muốn biến mất",
     "biến mất khỏi thế giới",
@@ -220,21 +226,24 @@ ANALYSIS_JSON_SCHEMA = {
         "new_slots": {
             "type": "OBJECT",
             "properties": {
-                "academic_pressure": {"type": "INTEGER"},
-                "study_satisfaction": {"type": "INTEGER"},
+                "academic_pressure": {"type": "INTEGER", "nullable": True},
+                "study_satisfaction": {"type": "INTEGER", "nullable": True},
                 "sleep_duration": {
                     "type": "STRING",
                     "enum": SLEEP_DURATION_CHOICES,
+                    "nullable": True,
                 },
-                "work_study_hours": {"type": "INTEGER"},
-                "financial_stress": {"type": "INTEGER"},
+                "work_study_hours": {"type": "INTEGER", "nullable": True},
+                "financial_stress": {"type": "INTEGER", "nullable": True},
                 "dietary_habits": {
                     "type": "STRING",
                     "enum": DIETARY_HABITS_CHOICES,
+                    "nullable": True,
                 },
                 "suicidal_thoughts": {
                     "type": "INTEGER",
                     "description": "1 nếu có ý định tự hại, 0 nếu không",
+                    "nullable": True,
                 },
             },
         },

@@ -1,6 +1,7 @@
 """Appointment Booking API Endpoints for VKU Counseling Room A104."""
 
 import uuid
+from datetime import date
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
@@ -41,6 +42,13 @@ def create_appointment(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"Conversation '{payload.conversation_id}' does not exist.",
             )
+
+    # Validate appointment date is not in the past
+    if payload.preferred_date < date.today():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Preferred consultation date cannot be in the past.",
+        )
 
     # Generate unique ref code
     ref_code = generate_ref_code()
