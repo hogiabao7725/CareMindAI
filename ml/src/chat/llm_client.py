@@ -5,6 +5,7 @@
 
 import os
 import json
+import time
 import logging
 import requests
 from typing import List, Dict, Any, Optional
@@ -106,13 +107,26 @@ class LLMClient:
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
 
-        resp = requests.post(self.endpoint_url, headers=headers, json=payload, timeout=20)
-        if resp.status_code != 200:
+        max_retries = 3
+        for attempt in range(max_retries):
+            resp = requests.post(self.endpoint_url, headers=headers, json=payload, timeout=20)
+            if resp.status_code == 200:
+                data = resp.json()
+                return data["choices"][0]["message"]["content"]
+
+            if resp.status_code in (429, 503) and attempt < max_retries - 1:
+                wait_time = 8.0 * (attempt + 1)
+                logger.warning(
+                    f"[LLMClient Groq {resp.status_code}] Rate limited/unavailable. "
+                    f"Waiting {wait_time}s before retry ({attempt + 1}/{max_retries})..."
+                )
+                time.sleep(wait_time)
+                continue
+
             logger.error(f"[LLMClient Groq Error {resp.status_code}] {resp.text}")
             resp.raise_for_status()
 
-        data = resp.json()
-        return data["choices"][0]["message"]["content"]
+        raise RuntimeError("[LLMClient Groq] Max retries exceeded.")
 
     # //=============================================================================
     # // Google Gemini Provider Implementation

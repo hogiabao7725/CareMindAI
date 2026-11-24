@@ -206,9 +206,8 @@ def evaluate_part_b(
         status_str = "✓ PASS" if risk_match else "✗ FAIL"
         print(f"[{cid}] Turns: {len(turns)} | Exp: {exp_risk:<5} | Pred: {pred_risk:<5} (Score: {risk_score:.3f}) | Slots: {len(accumulated_slots)} | {status_str}")
 
-        time.sleep(3.0)
-        if idx % 3 == 0 and idx < len(cases):
-            print(f"   ☕ [Nghỉ 30s] Hạ nhiệt API an toàn sau {idx} ca...")
+        if idx < len(cases):
+            print(f"   ☕ [Nghỉ 30s] Hạ nhiệt API an toàn sau ca {idx}/{len(cases)}...")
             time.sleep(30)
 
     return records

@@ -58,3 +58,7 @@ coverage/
 *.sqlite3
 .env
 .env.local
+
+# Benchmarks evaluation results
+benchmarks/results/*
+!benchmarks/results/.gitkeep
