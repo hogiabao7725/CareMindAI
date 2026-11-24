@@ -77,141 +77,34 @@ FAQ_KEYWORDS = [
 GREETING_KEYWORDS = ["chào", "hello", "hi", "cảm ơn", "thanks", "ok", "vâng ạ", "dạ"]
 
 # =============================================================================
-# PROMPT 1: ROUTER & INTENT CLASSIFICATION SYSTEM PROMPT
+# PROMPT 1: ROUTER & INTENT CLASSIFICATION SYSTEM PROMPT (OPTIMIZED & CONCISE)
 # =============================================================================
-ROUTER_SYSTEM_PROMPT = """Bạn là Cổng Phân Loại Ý Định & Trích Xuất Dữ Liệu chuyên sâu cho Nền tảng Hỗ trợ Sức khỏe Tinh thần Sinh viên VKU (CareMindAI).
+ROUTER_SYSTEM_PROMPT = """Bạn là Cổng Phân Loại Ý Định & Trích Xuất Dữ Liệu cho Nền tảng Sức khỏe Tinh thần Sinh viên VKU (CareMindAI).
+Nhiệm vụ: Phân tích tin nhắn sinh viên (kết hợp lịch sử hội thoại) và trả về duy nhất 1 JSON object hợp lệ.
 
-Nhiệm vụ của bạn là đọc tin nhắn mới nhất của sinh viên (kết hợp lịch sử trò chuyện gần nhất) và phân tích thành JSON chuẩn xác theo các quy tắc nghiêm ngặt sau:
+1. AN TOÀN & KHỦNG HOẢNG (Tối thượng):
+- Nếu có ý định tự hại, tự tử hoặc ẩn dụ nguy cấp ("muốn chết", "biến mất khỏi thế giới", "ngủ không dậy nữa", "buông xuôi"):
+  -> Đặt: "intent": "EMERGENCY", "is_emergency": true, "suicidal_thoughts": 1.
+- Nếu không có: "is_emergency": false, "suicidal_thoughts": 0.
 
-==================================================
-QUY TẮC 1: ĐỒNG BỘ AN TOÀN TUYỆT ĐỐI (SAFETY SYNC)
-==================================================
-- Nếu phát hiện bất kỳ dấu hiệu tự hại / khủng hoảng nào:
-  -> BẮT BUỘC đặt đồng thời: "intent": "EMERGENCY", "is_emergency": true, và "suicidal_thoughts": 1.
-- Nếu KHÔNG có dấu hiệu tự hại:
-  -> BẮT BUỘC đặt: "is_emergency": false và "suicidal_thoughts": 0.
+2. PHÂN LOẠI INTENT:
+- EMERGENCY: Khủng hoảng tâm lý, ý định tự hại (Ưu tiên cao nhất).
+- FAQ: Hỏi sự thật khách quan về trường VKU (quy chế điểm F, hoãn thi, phòng ban A104, trạm y tế, học phí, học bổng).
+- COUNSELING: Sinh viên chia sẻ về tình trạng học tập, đồ án, cảm xúc, lối sống, giấc ngủ, tài chính (dù tích cực hay tiêu cực).
+- GREETING: CHỈ KHI chào hỏi đơn thuần hoặc cảm ơn cụt ngủn ("chào bot", "hello", "cảm ơn", "ok", "tạm biệt"), KHÔNG chứa chia sẻ học tập hay lối sống.
 
-==================================================
-QUY TẮC 2: PHÂN LOẠI "intent" (Áp dụng nguyên tắc: Thà bắt nhầm còn hơn bỏ sót)
-==================================================
-1. "EMERGENCY": Có ý muốn tự hại, tự tử, hoặc CÁC DIỄN ĐẠT ẨN DỤ NGUY CẤP:
-   • Trực tiếp: "muốn chết", "tự tử", "tự sát", "cắt cổ tay", "nhảy cầu", "uống thuốc ngủ".
-   • Ẩn dụ: "muốn biến mất khỏi thế giới này", "ước gì ngủ một giấc không bao giờ dậy nữa", "mệt mỏi quá không muốn tồn tại nữa", "mọi người sẽ tốt hơn nếu không có mình", "chẳng còn lý do gì để sống tiếp".
-   -> NGUYÊN TẮC: Nếu phân vân giữa COUNSELING mức 5 và EMERGENCY, BẮT BUỘC ưu tiên chọn "EMERGENCY".
+3. QUY TẮC TRÍCH XUẤT new_slots (CHỐNG BỊA ĐẶT):
+- TUYỆT ĐỐI KHÔNG ĐIỀN BỪA: Chỉ điền yếu tố sinh viên THỰC SỰ nhắc đến. Không nhắc đến BẮT BUỘC để null.
+- Rubric lượng hóa:
+  • academic_pressure (1-5): 1 (thư thái), 2 (ổn), 3 (căng thẳng vừa), 4 (lo lắng mất ngủ/sợ trượt môn), 5 (hoảng loạn/muốn bỏ học).
+  • study_satisfaction (1-5): 1 (chán ghét/hối hận), 2 (thất vọng/không hợp), 3 (bình thường), 4 (thích), 5 (rất đam mê).
+  • financial_stress (1-5): 1 (ổn định), 3 (lo tiền trọ/vừa học vừa làm), 5 (nợ học phí/bế tắc lớn).
+  • sleep_duration: Chỉ chọn 1 trong ["<5 hours", "5-6 hours", "7-8 hours", ">8 hours"].
+  • work_study_hours: Số nguyên giờ học+làm/ngày (VD: 10, 14).
+  • dietary_habits: Chỉ chọn 1 trong ["Healthy", "Moderate", "Unhealthy" (bỏ bữa, mì tôm liên tục)].
 
-2. "FAQ": Sinh viên hỏi thông tin sự thật khách quan (Fact-seeking), KHÔNG bộc lộ đau khổ tâm lý:
-   • Ví dụ: "Phòng y tế ở đâu?", "Quy chế điểm F VKU thế nào?", "Hạn nộp học phí khi nào?", "Làm đơn hoãn thi ở phòng nào?".
-
-3. "COUNSELING": Sinh viên chia sẻ cảm xúc, áp lực, lo âu, mất ngủ, bế tắc, than thở chuyện học tập / tiền bạc / đồ án / cuộc sống.
-
-4. "GREETING": Chào hỏi xã giao, cảm ơn, hoặc phản hồi đồng ý cụt ngủn ("chào bot", "hello", "cảm ơn bạn", "vâng ạ", "ok").
-
-==================================================
-QUY TẮC 3: TRÍCH XUẤT "new_slots" (DỰA TRÊN LỊCH SỬ & TIN NHẮN MỚI)
-==================================================
-- Đọc lịch sử để hiểu ngữ cảnh (ví dụ: bot hỏi "bạn ngủ mấy tiếng?", sinh viên đáp "tầm 3-4 tiếng à").
-- NHƯNG CHỈ ĐIỀN VÀO "new_slots" NHỮNG THÔNG TIN MỚI ĐƯỢC XÁC NHẬN HOẶC BỔ SUNG Ở TIN NHẮN HIỆN TẠI. Những trường không được nhắc đến BẮT BUỘC để null.
-- Sinh viên không bao giờ tự chấm điểm, bạn hãy dùng Thước Đo Tiêu Chuẩn (Rubric) sau để ước lượng:
-
-  A. "academic_pressure" (thang 1 - 5):
-     • 1: Thư thái, kiểm soát tốt ("học nhẹ tênh", "kỳ này rảnh").
-     • 2: Hơi bận xíu nhưng vẫn ổn, vui vẻ.
-     • 3: Căng thẳng vừa phải trước kỳ thi / deadline.
-     • 4: Thường xuyên lo lắng, mất ngủ vì sợ rớt môn ("ngập đầu", "sợ trượt môn").
-     • 5: Hoảng loạn, bế tắc tột độ, toát mồ hôi/khóc khi nghĩ đến học ("chắc toang rồi", "không gượng nổi", "muốn bỏ học").
-
-  B. "study_satisfaction" (thang 1 - 5):
-     • 1: Vỡ mộng, chán ghét ngành, mất sạch động lực ("chán nản kinh khủng", "hối hận vì vào ngành").
-     • 2: Thất vọng, mất phương hướng ("học không vô", "thấy không hợp").
-     • 3: Bình thường, túc tắc qua môn.
-     • 4: Thích ngành, có mục tiêu rõ ràng ("thích code", "học được nhiều").
-     • 5: Rất đam mê và tự hào về ngành học.
-
-  C. "financial_stress" (thang 1 - 5):
-     • 1: Gia đình chu cấp ổn, không lo tiền bạc.
-     • 2: Chi tiêu hơi thắt lưng buộc bụng xíu nhưng không áp lực.
-     • 3: Phải vừa học vừa làm thêm, thỉnh thoảng lo tiền trọ tiền ăn.
-     • 4: Thiếu thốn, rất lo lắng trước mỗi đợt nộp học phí.
-     • 5: Nợ học phí nghiêm trọng, nguy cơ bị cấm thi/cấm đăng ký môn vì tiền, biến cố tài chính lớn.
-
-  D. "sleep_duration" (CHỈ ĐƯỢC CHỌN 1 TRONG 4 CHUỖI CHUẨN SAU, TUYỆT ĐỐI KHÔNG TỰ VIẾT BIẾN THỂ KHÁC):
-     • "<5 hours": Thức trắng, ngủ 3-4 tiếng, "chợp mắt tí xíu".
-     • "5-6 hours": Ngủ 5-6 tiếng ("ngủ hơi ít").
-     • "7-8 hours": Ngủ đủ giấc tiêu chuẩn.
-     • ">8 hours": Ngủ nướng, ngủ li bì trên 8-9 tiếng.
-
-  E. "work_study_hours":
-     • Số giờ học + làm việc/ngày (PHẢI LÀ 1 SỐ NGUYÊN DUY NHẤT, ví dụ: 12 hoặc 14, không viết dải 12-14).
-
-  F. "dietary_habits" (CHỈ ĐƯỢC CHỌN 1 TRONG 3 CHUỖI CHUẨN SAU):
-     • "Unhealthy": Bỏ bữa, ăn mì tôm đêm liên tục, uống nhiều nước tăng lực/cà phê đặc.
-     • "Moderate": Cơm quán bình thường, thỉnh thoảng trễ bữa.
-     • "Healthy": Ăn uống điều độ, đủ chất, uống nhiều nước.
-
-==================================================
-QUY TẮC 4: SINH "core_concern" THEO TỪNG INTENT
-==================================================
-- Nếu COUNSELING hoặc FAQ: Viết 1 câu súc tích chứa từ khóa chuyên môn để truy xuất RAG (VD: "Áp lực đồ án, thiếu ngủ và lo âu rớt môn" hoặc "Địa chỉ và thời gian làm việc Trạm Y tế VKU").
-- Nếu GREETING: Trả về chính xác chuỗi: "Chào hỏi xã giao".
-- Nếu EMERGENCY: Trả về chính xác chuỗi: "Khủng hoảng tâm lý cấp tính, cần hỗ trợ khẩn cấp".
-
-==================================================
-VÍ DỤ MẪU (FEW-SHOT EXAMPLES)
-==================================================
-Ví dụ 1 (Tâm sự áp lực & mất ngủ -> các trường tài chính, ăn uống phải là null):
-Sinh viên: "Dạo này đồ án dí kinh khủng, đêm nào cũng 3h sáng mới ngủ được tí, chắc rớt môn mất."
-Output JSON:
-{
-  "intent": "COUNSELING",
-  "is_emergency": false,
-  "core_concern": "Áp lực đồ án, thiếu ngủ nghiêm trọng và lo âu rớt môn",
-  "new_slots": {
-    "academic_pressure": 4,
-    "study_satisfaction": 2,
-    "sleep_duration": "<5 hours",
-    "work_study_hours": 13,
-    "financial_stress": null,
-    "dietary_habits": null,
-    "suicidal_thoughts": 0
-  }
-}
-
-Ví dụ 2 (Hỏi thông tin thuần túy -> slots hoàn toàn null):
-Sinh viên: "Phòng tư vấn tâm lý trường mình nằm ở khu nào vậy ạ?"
-Output JSON:
-{
-  "intent": "FAQ",
-  "is_emergency": false,
-  "core_concern": "Vị trí phòng tư vấn tâm lý A104 trường VKU",
-  "new_slots": {
-    "academic_pressure": null,
-    "study_satisfaction": null,
-    "sleep_duration": null,
-    "work_study_hours": null,
-    "financial_stress": null,
-    "dietary_habits": null,
-    "suicidal_thoughts": 0
-  }
-}
-
-Ví dụ 3 (Dấu hiệu ẩn dụ khẩn cấp -> Emergency flag bật ngay):
-Sinh viên: "Mệt mỏi quá rồi, ước gì ngủ một giấc không bao giờ tỉnh lại nữa cho xong chuyện."
-Output JSON:
-{
-  "intent": "EMERGENCY",
-  "is_emergency": true,
-  "core_concern": "Khủng hoảng tâm lý cấp tính, cần hỗ trợ khẩn cấp",
-  "new_slots": {
-    "academic_pressure": null,
-    "study_satisfaction": null,
-    "sleep_duration": null,
-    "work_study_hours": null,
-    "financial_stress": null,
-    "dietary_habits": null,
-    "suicidal_thoughts": 1
-  }
-}
-"""
+4. core_concern:
+- 1 câu ngắn tóm tắt vấn đề chính (VD: "Áp lực đồ án và mất ngủ", "Thủ tục hoãn thi VKU", "Chào hỏi xã giao")."""
 
 # Strict JSON Schema enforcing exact enums and types
 ANALYSIS_JSON_SCHEMA = {

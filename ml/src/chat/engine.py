@@ -40,6 +40,7 @@ from ml.src.chat.constants import (
     SYSTEM_COUNSELOR_PROMPT,
 )
 from ml.src.chat.telemetry import observe, flush_telemetry
+from ml.src.chat.llm_client import LLMClient
 from ml.src.chat.router import IntentRouter
 from ml.src.chat.schemas import (
     ChatTurnResponse,
@@ -56,19 +57,15 @@ class CareMindChatEngine:
 
     def __init__(
         self,
+        llm_client: Optional[LLMClient] = None,
         api_key: Optional[str] = None,
-        model: str = "gemini-3.5-flash-lite",
+        model: Optional[str] = None,
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
-        self.model = model
-        self.endpoint_url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
-            f"?key={self.api_key}"
-        )
+        self.llm_client = llm_client or LLMClient(api_key=api_key, model=model)
 
         # Core subsystems
-        self.router = IntentRouter(api_key=self.api_key, model=self.model)
-        self.retriever = KnowledgeRetriever(api_key=self.api_key)
+        self.router = IntentRouter(client=self.llm_client)
+        self.retriever = KnowledgeRetriever(api_key=os.getenv("GEMINI_API_KEY", ""))
         self.predictor = DepressionPredictor()
 
     @observe(name="CareMind Chat Pipeline")
@@ -540,52 +537,24 @@ class CareMindChatEngine:
         return self.predictor.predict(model_inputs)
 
     @observe(name="Counselor Response Generation (LLM)", as_type="generation")
-    def _generate_llm(self, prompt: str, max_retries: int = 3) -> str:
-        """Calls gemini-3.5-flash-lite to generate an empathetic response with auto-retry."""
-        payload = {
-            "system_instruction": {"parts": [{"text": SYSTEM_COUNSELOR_PROMPT}]},
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.4,
-                "maxOutputTokens": 800,
-            },
-        }
-
-        for attempt in range(max_retries):
-            try:
-                resp = requests.post(
-                    self.endpoint_url,
-                    json=payload,
-                    headers={"Content-Type": "application/json"},
-                    timeout=25,
-                )
-                if resp.status_code == 200:
-                    resp_json = resp.json()
-                    candidates = resp_json.get("candidates", [])
-                    if candidates and "content" in candidates[0]:
-                        parts = candidates[0]["content"].get("parts", [])
-                        if parts and "text" in parts[0]:
-                            return parts[0]["text"].strip()
-                    logger.warning("[Gemini_Response] Status 200 but candidate text missing.")
-                    break
-                elif resp.status_code in (429, 503):
-                    wait_sec = (attempt + 1) * 2.0
-                    logger.warning(
-                        f"[Generator Transient Error] {resp.status_code} on Gemini. Retrying in {wait_sec}s (attempt {attempt + 1}/{max_retries})..."
-                    )
-                    time.sleep(wait_sec)
-                else:
-                    logger.error(f"[Generator Gemini Error] {resp.status_code}: {resp.text[:200]}")
-                    if attempt < max_retries - 1:
-                        time.sleep(1.5)
-            except requests.RequestException as e:
-                logger.warning(f"[Generator Network Exception] {e}. Attempt {attempt + 1}/{max_retries}")
-                if attempt < max_retries - 1:
-                    time.sleep(2.0)
-
-        return (
-            "Mình luôn ở đây để lắng nghe bạn. Bạn hãy hít một hơi thật sâu và kể thêm cho mình nghe nhé!"
-        )
+    def _generate_llm(self, prompt: str) -> str:
+        """Calls configured LLM (Groq LPU or Gemini) to generate an empathetic response."""
+        messages = [
+            {"role": "system", "content": SYSTEM_COUNSELOR_PROMPT},
+            {"role": "user", "content": prompt},
+        ]
+        try:
+            return self.llm_client.generate(
+                messages,
+                json_mode=False,
+                temperature=0.4,
+                max_tokens=800,
+            )
+        except Exception as e:
+            logger.error(f"[Counselor Generation Error] {e}")
+            return (
+                "Mình luôn ở đây để lắng nghe bạn. Bạn hãy hít một hơi thật sâu và kể thêm cho mình nghe nhé!"
+            )
 
 
 def main() -> None:
