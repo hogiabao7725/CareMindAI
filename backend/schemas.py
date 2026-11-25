@@ -40,6 +40,8 @@ class ConversationHistoryResponse(BaseModel):
     status: str
     extracted_slots: Dict[str, Any] = Field(default_factory=dict)
     messages: List[Dict[str, Any]] = Field(default_factory=list)
+    assessment: Optional[Dict[str, Any]] = None
+    slot_completion_percentage: float = 0.0
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
 

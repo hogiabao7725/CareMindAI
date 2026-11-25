@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { Sidebar, type ActiveTab } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
@@ -13,9 +13,41 @@ import {
   sendChatMessage,
   createNewChatSession,
   fetchConversationHistory,
+  deleteChatSession,
   checkSystemHealth,
 } from './services/api';
-import type { ChatMessage, AssessmentResult } from './types/api';
+import type { ChatMessage, AssessmentResult, ChatSessionMeta } from './types/api';
+
+const SESSIONS_STORAGE_KEY = 'caremind_sessions';
+const ACTIVE_CONV_STORAGE_KEY = 'caremind_conv_id';
+const DEFAULT_SESSION_TITLE = 'Cuộc trò chuyện mới';
+
+function buildSessionTitle(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return DEFAULT_SESSION_TITLE;
+  return clean.length > 36 ? `${clean.slice(0, 36)}...` : clean;
+}
+
+function loadStoredSessions(): ChatSessionMeta[] {
+  try {
+    const raw = localStorage.getItem(SESSIONS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+  return [];
+}
+
+function saveStoredSessions(sessions: ChatSessionMeta[]): void {
+  try {
+    localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions.slice(0, 25)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,8 +60,9 @@ const queryClient = new QueryClient({
 
 const CareMindApp: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('chat');
+  const [sessions, setSessions] = useState<ChatSessionMeta[]>(() => loadStoredSessions());
   const [conversationId, setConversationId] = useState<string | null>(() => {
-    return localStorage.getItem('caremind_conv_id') || null;
+    return localStorage.getItem(ACTIVE_CONV_STORAGE_KEY) || null;
   });
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -40,6 +73,16 @@ const CareMindApp: React.FC = () => {
 
   const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const hasInitializedRef = useRef(false);
+
+  // Sync sessions list to localStorage
+  const updateSessions = useCallback((updater: (prev: ChatSessionMeta[]) => ChatSessionMeta[]) => {
+    setSessions((prev) => {
+      const next = updater(prev);
+      saveStoredSessions(next);
+      return next;
+    });
+  }, []);
 
   // System Health query
   const { data: healthData } = useQuery({
@@ -48,54 +91,122 @@ const CareMindApp: React.FC = () => {
     refetchInterval: 30000,
   });
 
-  // Initialize or resume conversation session
-  const initSession = useCallback(async (forcedNew = false) => {
+  // Helper to load a conversation from backend
+  const loadSessionFromBackend = useCallback(async (targetId: string): Promise<boolean> => {
     try {
-      if (!forcedNew && conversationId) {
-        // Attempt to load existing conversation history
-        const hist = await fetchConversationHistory(conversationId);
-        if (hist && hist.messages) {
-          const loaded: ChatMessage[] = hist.messages.map((m, idx) => ({
-            id: `hist-${idx}`,
-            role: m.role,
-            content: m.content,
-            timestamp: m.timestamp,
-            intent: m.intent as any,
-          }));
-          setMessages(loaded);
-          if (hist.status === 'emergency') {
-            setIsEmergency(true);
-          }
-          return;
-        }
-      }
-
-      // Create new session
-      const newSession = await createNewChatSession();
-      setConversationId(newSession.conversation_id);
-      localStorage.setItem('caremind_conv_id', newSession.conversation_id);
-      setMessages([]);
-      setCurrentAssessment(null);
-      setIsEmergency(false);
-      setSlotCompletionPercentage(0);
-    } catch {
-      // If error occurs, create a fresh session
-      const newSession = await createNewChatSession().catch(() => ({
-        conversation_id: crypto.randomUUID(),
-        status: 'active',
+      const hist = await fetchConversationHistory(targetId);
+      const loaded: ChatMessage[] = (hist.messages || []).map((m, idx) => ({
+        id: `hist-${targetId}-${idx}`,
+        role: m.role,
+        content: m.content,
+        timestamp: m.timestamp,
+        intent: m.intent as any,
       }));
-      setConversationId(newSession.conversation_id);
-      localStorage.setItem('caremind_conv_id', newSession.conversation_id);
-    }
-  }, [conversationId]);
+      const emergency = hist.status === 'emergency';
 
+      setConversationId(targetId);
+      localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, targetId);
+      setMessages(loaded);
+      setIsEmergency(emergency);
+      setCurrentAssessment(hist.assessment || null);
+      setSlotCompletionPercentage(hist.slot_completion_percentage ?? 0);
+
+      // Ensure session exists in sidebar metadata with accurate title & risk level
+      const firstUserMsg = loaded.find((m) => m.role === 'user')?.content;
+      updateSessions((prev) => {
+        const exists = prev.find((s) => s.id === targetId);
+        const derivedTitle = firstUserMsg ? buildSessionTitle(firstUserMsg) : DEFAULT_SESSION_TITLE;
+        const meta: ChatSessionMeta = {
+          id: targetId,
+          title: exists && exists.title !== DEFAULT_SESSION_TITLE ? exists.title : derivedTitle,
+          updatedAt: hist.updated_at || new Date().toISOString(),
+          riskLevel: hist.assessment?.risk_level || exists?.riskLevel || null,
+          isEmergency: emergency || exists?.isEmergency || false,
+        };
+        if (exists) {
+          return prev.map((s) => (s.id === targetId ? meta : s));
+        }
+        return [meta, ...prev];
+      });
+
+      return true;
+    } catch {
+      return false;
+    }
+  }, [updateSessions]);
+
+  // Create a brand new session
+  const startFreshSession = useCallback(async () => {
+    let newId: string;
+    try {
+      const newSession = await createNewChatSession();
+      newId = newSession.conversation_id;
+    } catch {
+      newId = crypto.randomUUID();
+    }
+
+    setConversationId(newId);
+    localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, newId);
+    setMessages([]);
+    setCurrentAssessment(null);
+    setIsEmergency(false);
+    setSlotCompletionPercentage(0);
+
+    const newMeta: ChatSessionMeta = {
+      id: newId,
+      title: DEFAULT_SESSION_TITLE,
+      updatedAt: new Date().toISOString(),
+      riskLevel: null,
+      isEmergency: false,
+    };
+    updateSessions((prev) => [newMeta, ...prev.filter((s) => s.id !== newId)]);
+  }, [updateSessions]);
+
+  // Run initialization exactly once on mount
   useEffect(() => {
-    initSession();
-  }, [initSession]);
+    if (hasInitializedRef.current) return;
+    hasInitializedRef.current = true;
+
+    (async () => {
+      if (conversationId) {
+        const ok = await loadSessionFromBackend(conversationId);
+        if (ok) return;
+      }
+      await startFreshSession();
+    })();
+  }, [conversationId, loadSessionFromBackend, startFreshSession]);
 
   const handleNewChat = () => {
-    initSession(true);
     setActiveTab('chat');
+    if (conversationId && messages.length === 0) {
+      return;
+    }
+    startFreshSession();
+  };
+
+  const handleSelectSession = async (targetId: string) => {
+    setActiveTab('chat');
+    if (targetId === conversationId && messages.length > 0) return;
+    const ok = await loadSessionFromBackend(targetId);
+    if (!ok) {
+      // Remove stale session that no longer exists in DB
+      updateSessions((prev) => prev.filter((s) => s.id !== targetId));
+      await startFreshSession();
+    }
+  };
+
+  const handleDeleteSession = async (targetId: string) => {
+    const remaining = sessions.filter((s) => s.id !== targetId);
+    updateSessions(() => remaining);
+    deleteChatSession(targetId).catch(() => {});
+
+    if (targetId === conversationId) {
+      if (remaining.length > 0) {
+        await handleSelectSession(remaining[0].id);
+      } else {
+        await startFreshSession();
+      }
+    }
   };
 
   const handleSendMessage = async (text: string) => {
@@ -113,11 +224,11 @@ const CareMindApp: React.FC = () => {
 
     try {
       const response = await sendChatMessage(text, conversationId);
+      const activeId = response.conversation_id || conversationId;
 
-      // Save/persist conversationId if updated
-      if (response.conversation_id && response.conversation_id !== conversationId) {
-        setConversationId(response.conversation_id);
-        localStorage.setItem('caremind_conv_id', response.conversation_id);
+      if (activeId && activeId !== conversationId) {
+        setConversationId(activeId);
+        localStorage.setItem(ACTIVE_CONV_STORAGE_KEY, activeId);
       }
 
       const botMsg: ChatMessage = {
@@ -145,6 +256,24 @@ const CareMindApp: React.FC = () => {
       if (response.slot_completion_percentage !== undefined) {
         setSlotCompletionPercentage(response.slot_completion_percentage);
       }
+
+      // Update sidebar session title & risk badge
+      if (activeId) {
+        updateSessions((prev) => {
+          const existing = prev.find((s) => s.id === activeId);
+          const updatedMeta: ChatSessionMeta = {
+            id: activeId,
+            title:
+              existing && existing.title !== DEFAULT_SESSION_TITLE
+                ? existing.title
+                : buildSessionTitle(text),
+            updatedAt: new Date().toISOString(),
+            riskLevel: response.assessment?.risk_level ?? existing?.riskLevel ?? null,
+            isEmergency: response.is_emergency || existing?.isEmergency || false,
+          };
+          return [updatedMeta, ...prev.filter((s) => s.id !== activeId)];
+        });
+      }
     } catch (err: unknown) {
       const errorMsg: ChatMessage = {
         id: `err-${Date.now()}`,
@@ -165,6 +294,10 @@ const CareMindApp: React.FC = () => {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onNewChat={handleNewChat}
+        sessions={sessions}
+        activeSessionId={conversationId}
+        onSelectSession={handleSelectSession}
+        onDeleteSession={handleDeleteSession}
         isOpen={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
       />

@@ -68,6 +68,18 @@ export async function fetchConversationHistory(conversationId: string): Promise<
 }
 
 /**
+ * Deletes a conversation session from PostgreSQL.
+ */
+export async function deleteChatSession(conversationId: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/chat/${encodeURIComponent(conversationId)}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`Failed to delete session (${res.status})`);
+  }
+}
+
+/**
  * Standalone direct ML risk screening survey.
  */
 export async function runDirectPrediction(payload: DirectPredictRequest): Promise<DirectPredictResponse> {

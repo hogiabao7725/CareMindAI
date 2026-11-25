@@ -55,6 +55,14 @@ export interface ChatMessage {
   is_emergency?: boolean;
 }
 
+export interface ChatSessionMeta {
+  id: string;
+  title: string;
+  updatedAt: string;
+  riskLevel?: RiskLevel | null;
+  isEmergency?: boolean;
+}
+
 export interface ConversationHistoryResponse {
   conversation_id: string;
   student_code?: string | null;
@@ -66,6 +74,8 @@ export interface ConversationHistoryResponse {
     timestamp: string;
     intent?: string;
   }>;
+  assessment?: AssessmentResult | null;
+  slot_completion_percentage?: number;
   created_at?: string | null;
   updated_at?: string | null;
 }
