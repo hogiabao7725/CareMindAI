@@ -264,7 +264,7 @@ class CareMindChatEngine:
         # Retrieve facts using Semantic Vector search
         chunks = self.retriever.retrieve_by_semantic(
             query=analysis.core_concern,
-            top_k=2,
+            top_k=3,
             min_score=0.30,
         )
         context_text = self.retriever.format_chunks_for_prompt(chunks)

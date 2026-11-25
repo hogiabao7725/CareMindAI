@@ -29,7 +29,13 @@ load_dotenv(PROJECT_ROOT / ".env")
 from backend.db.models import KnowledgeChunk
 from backend.db.session import SessionLocal
 from ml.src.rag.ingestion import GeminiEmbedder
-from ml.src.chat.telemetry import observe
+try:
+    from langfuse import observe
+except Exception:
+    def observe(*args, **kwargs):
+        def decorator(fn):
+            return fn
+        return decorator
 
 
 def compute_cosine_similarity(v1: List[float], v2: List[float]) -> float:
