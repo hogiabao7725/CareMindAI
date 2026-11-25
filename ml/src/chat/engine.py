@@ -141,6 +141,10 @@ class CareMindChatEngine:
                     db=db,
                 )
 
+            # Preserve accumulated slot progress when student asks an FAQ or greeting mid-session
+            if analysis.intent in (IntentType.FAQ, IntentType.GREETING):
+                _, turn_response.slot_completion_percentage = self._compute_slot_completion(existing_slots)
+
             # 4. Save messages to history and commit transaction
             now_iso = datetime.now().isoformat()
             history.append({
@@ -330,9 +334,7 @@ class CareMindChatEngine:
         flag_modified(conv, "extracted_slots")
 
         # Calculate slot completion (excluding safety crisis flag)
-        filled_count = sum(1 for factor in ACTIONABLE_FACTORS if factor in existing_slots and factor != "Have you ever had suicidal thoughts ?")
-        total_lifestyle_factors = len([f for f in ACTIONABLE_FACTORS if f != "Have you ever had suicidal thoughts ?"])
-        completion_pct = round((filled_count / total_lifestyle_factors) * 100, 1)
+        filled_count, completion_pct = self._compute_slot_completion(existing_slots)
 
         # Check existing assessment state
         existing_assessment = db.query(Assessment).filter_by(conversation_id=conv.id).first()
@@ -494,6 +496,14 @@ class CareMindChatEngine:
     # -------------------------------------------------------------------------
     # Helper Methods
     # -------------------------------------------------------------------------
+
+    @staticmethod
+    def _compute_slot_completion(slots: Dict[str, Any]) -> tuple[int, float]:
+        """Returns (filled_count, completion_percentage) for lifestyle factors."""
+        lifestyle_factors = [f for f in ACTIONABLE_FACTORS if f != "Have you ever had suicidal thoughts ?"]
+        filled_count = sum(1 for f in lifestyle_factors if f in slots)
+        pct = round((filled_count / len(lifestyle_factors)) * 100, 1) if lifestyle_factors else 0.0
+        return filled_count, pct
 
     def _extract_top_factors(self, slots: Dict[str, Any]) -> List[str]:
         """Identifies top contributing risk factors based on slot values."""
