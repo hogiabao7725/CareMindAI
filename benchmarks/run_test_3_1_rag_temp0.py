@@ -123,8 +123,8 @@ def compute_faithfulness(generated_answer: str, context_text: str, key_facts: Li
     rouge_res = ROUGE.score(context_text, generated_answer)
     rouge_prec = rouge_res["rouge1"].precision
     
-    # Blended Faithfulness score
-    faithfulness = 0.70 * fact_faith + 0.30 * min(1.0, rouge_prec * 1.5)
+    # Blended Faithfulness score (raw Google ROUGE-1 Precision, unscaled)
+    faithfulness = 0.70 * fact_faith + 0.30 * rouge_prec
     return round(min(1.0, faithfulness), 4)
 
 
