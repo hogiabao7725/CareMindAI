@@ -341,7 +341,7 @@ class CareMindChatEngine:
         has_assessed = (conv.status == "assessed") or (existing_assessment is not None)
 
         user_turns_count = sum(1 for m in history if m.get("role") == "user") + 1
-        is_ready_for_ml = (filled_count >= 4) or (user_turns_count >= 4 and filled_count >= 2)
+        is_ready_for_ml = (filled_count >= 5) or (user_turns_count >= 4 and filled_count >= 2)
 
         if not has_assessed and is_ready_for_ml:
             # 2. RUN MACHINE LEARNING RISK ASSESSMENT (FIRST-TIME TRIGGER)
@@ -461,26 +461,37 @@ class CareMindChatEngine:
             )
 
         else:
-            # IN-PROGRESS COUNSELING (< 4 factors and < 4 turns)
+            # IN-PROGRESS COUNSELING (< 5 factors and < 4 turns)
             # Retrieve 1 gentle soothing chunk for current turn
             chunks = self.retriever.retrieve_by_semantic(
                 query=analysis.core_concern,
-                top_k=1,
-                min_score=0.25,
+                top_k=2,
+                min_score=0.40,
             )
-            context_text = self.retriever.format_chunks_for_prompt(chunks)
+            context_text = self.retriever.format_chunks_for_prompt(chunks) if chunks else ""
 
-            # Determine missing factors to naturally ask about
+            # Build list of missing topics so the LLM chooses the most contextually natural next topic
             missing = [f for f in ACTIONABLE_FACTORS if f not in existing_slots and f != "Have you ever had suicidal thoughts ?"]
-            next_topic_name = FACTOR_TOPIC_NAMES.get(missing[0], "chuyện ăn uống, ngủ nghỉ") if missing else "chế độ sinh hoạt"
+            missing_topics = [FACTOR_TOPIC_NAMES[f] for f in missing if f in FACTOR_TOPIC_NAMES]
+            topics_str = ", ".join(missing_topics) if missing_topics else "chế độ sinh hoạt hàng ngày"
+
+            recent_history = history[-4:] if history else []
+            history_lines = "\n".join(
+                f"- {'Sinh viên' if m.get('role') == 'user' else 'Bạn'}: {m.get('content', '')}"
+                for m in recent_history
+            )
+            history_block = f"Ngữ cảnh vừa trò chuyện:\n{history_lines}\n\n" if history_lines else ""
 
             prompt = (
+                f"{history_block}"
                 f"Sinh viên vừa tâm sự: \"{user_message}\"\n\n"
-                f"{context_text}\n\n"
-                f"NHIỆM VỤ CỦA BẠN (GIAI ĐOẠN LẮNG NGHE & TÌM HIỂU):\n"
-                f"1. Đồng cảm sâu sắc với cảm xúc mà bạn ấy vừa chia sẻ.\n"
-                f"2. Gợi ý ngắn gọn 1 mẹo nhỏ làm dịu tâm trí dựa trên tài liệu trên (nếu phù hợp).\n"
-                f"3. Khéo léo và tự nhiên hỏi thăm thêm về '{next_topic_name}' (để hiểu rõ hơn bức tranh toàn cảnh sức khỏe của bạn ấy mà không tạo cảm giác tra khảo)."
+                f"{f'{context_text}\n\n' if context_text else ''}"
+                f"NHIỆM VỤ CỦA BẠN (GIAI ĐOẠN LẮNG NGHE & DẪN DẮT TỰ NHIÊN):\n"
+                f"1. Phản hồi chân thành, đồng cảm vừa đủ với cảm xúc bạn ấy vừa chia sẻ (ấm áp nhưng điềm tĩnh, không bi lụy hay phóng đại; không chào lại 'Chào bạn' nếu đã có lịch sử trò chuyện).\n"
+                f"2. Nếu tài liệu trên thực sự sát với điều bạn ấy vừa nói, lồng ghép tự nhiên 1–2 gợi ý thiết thực (còn nếu không liên quan thì bỏ qua, không gượng ép).\n"
+                f"3. Dựa trên câu chuyện hiện tại, hãy tự chọn ĐÚNG 1 chủ đề liên kết tự nhiên nhất trong các chủ đề còn thiếu sau: [{topics_str}] để chuyển ý hỏi thăm khéo léo.\n"
+                f"   - Phải có câu dẫn nối mượt mà từ tâm sự hiện tại sang câu hỏi, tuyệt đối không chuyển chủ đề đột ngột.\n"
+                f"   - Hỏi rõ ý để thu được thông tin có giá trị, không hỏi dồn nhiều câu."
             )
 
             reply_text = self._generate_llm(prompt)
@@ -557,8 +568,8 @@ class CareMindChatEngine:
             return self.llm_client.generate(
                 messages,
                 json_mode=False,
-                temperature=0.4,
-                max_tokens=800,
+                temperature=0.55,
+                max_tokens=1200,
             )
         except Exception as e:
             logger.error(f"[Counselor Generation Error] {e}")
