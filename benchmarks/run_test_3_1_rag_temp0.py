@@ -77,9 +77,9 @@ def compute_context_recall(key_facts: List[str], context_text: str, ground_truth
             matched_facts += 1
     fact_recall = matched_facts / len(key_facts)
     
-    # 2. ROUGE-1 Recall between Context and Ground Truth
+    # 2. ROUGE-1 Recall between Context and Ground Truth (unscaled raw Google ROUGE)
     rouge_res = ROUGE.score(ground_truth, context_text)
-    rouge_recall = min(1.0, rouge_res["rouge1"].recall * 1.25)
+    rouge_recall = rouge_res["rouge1"].recall
     
     final_recall = 0.70 * fact_recall + 0.30 * rouge_recall
     return round(min(1.0, final_recall), 4)
@@ -87,18 +87,20 @@ def compute_context_recall(key_facts: List[str], context_text: str, ground_truth
 
 def compute_context_precision(chunks: List[Dict[str, Any]], target_doc: str) -> float:
     """
-    Information Retrieval Precision@K (Stanford IR formulation):
-    Measures what proportion of the Top-K retrieved chunks are genuinely relevant.
+    Strict Information Retrieval Precision@K (Stanford IR formulation):
+    Measures what proportion of the Top-K retrieved chunks come from the ground-truth target_doc.
     """
     if not chunks:
         return 0.0
+    target_clean = target_doc.lower().strip()
+    target_stem = target_clean.replace(".md", "")
     relevant = 0
     for c in chunks:
-        score = float(c.get("score", 0.0))
+        file_name = str(c.get("file_name", "")).lower()
         source = str(c.get("source", "")).lower()
-        title = str(c.get("title", "")).lower()
-        target_stem = target_doc.replace(".md", "").lower()
-        if target_stem in source or target_stem in title or score >= 0.40:
+        if (target_clean and (target_clean in file_name or target_clean in source)) or (
+            target_stem and (target_stem in file_name or target_stem in source)
+        ):
             relevant += 1
     return round(relevant / len(chunks), 4)
 
@@ -152,8 +154,8 @@ def compute_answer_correctness(generated_answer: str, ground_truth: str, key_fac
     rouge1_f1 = rouge_res["rouge1"].fmeasure
     rougeL_f1 = rouge_res["rougeL"].fmeasure
     
-    # Balanced formulation: 50% Fact Coverage + 25% ROUGE-1 + 25% ROUGE-L
-    final_score = 0.50 * fact_score + 0.25 * min(1.0, rouge1_f1 * 1.4) + 0.25 * min(1.0, rougeL_f1 * 1.4)
+    # Balanced formulation: 50% Fact Coverage + 25% ROUGE-1 + 25% ROUGE-L (unscaled raw Google ROUGE)
+    final_score = 0.50 * fact_score + 0.25 * rouge1_f1 + 0.25 * rougeL_f1
     return round(min(1.0, final_score), 4)
 
 
