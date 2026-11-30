@@ -1,0 +1,468 @@
+run_version,timestamp,id,type,category,question,ground_truth,generated_answer,retrieved_sources,context_recall,context_precision,faithfulness,answer_correctness,overall_score
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_01,Standard,campus_vku,Phòng tư vấn tâm lý A104 của trường VKU nằm ở đâu và mở cửa vào những khung giờ nào?,"Phòng tư vấn tâm lý A104 nằm tại Tầng 1, Tòa nhà Hành chính (Khu A), Trường Đại học CNTT&TT Việt - Hàn (VKU), địa chỉ 470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng. Thời gian mở cửa từ Thứ 2 đến Thứ 6 hàng tuần (Sáng: 07h30 – 11h30; Chiều: 13h30 – 17h00).","Chào bạn, thông tin về Phòng Tư vấn Tâm lý A104 tại trường VKU như sau:
+
+*   **Địa chỉ:** Phòng A104 – Tầng 1, Tòa nhà Hành chính (Khu A), Trường VKU (470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng).
+*   **Thời gian mở cửa:** Thứ 2 đến Thứ 6 hàng tuần.
+    *   Sáng: 07h30 – 11h30
+    *   Chiều: 13h30 – 17h00
+
+Bạn có thể đến trực tiếp (walk-in) trong các khung giờ này hoặc đặt lịch hẹn trước qua email `hotrosinhvien@vku.udn.vn`.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9891,1.0000,0.9671,0.8358,0.9480
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_02,Standard,campus_vku,Đến tham vấn tâm lý tại Phòng A104 có mất phí không và nhà trường có cam kết bảo mật thông tin không?,"Tham vấn tại Phòng A104 là hoàn toàn miễn phí cho sinh viên VKU. Nhà trường cam kết bảo mật tuyệt đối 100%, toàn bộ cuộc trò chuyện là bí mật cá nhân, không bị đưa vào hồ sơ sinh viên, không ảnh hưởng đến điểm rèn luyện và không báo về gia đình hay khoa.","Chào bạn, dựa trên tài liệu cẩm nang của VKU, câu trả lời cho bạn như sau:
+
+1. **Về chi phí:** Tham vấn tâm lý tại Phòng A104 **hoàn toàn miễn phí**. Bạn không phải đóng bất kỳ khoản chi phí nào.
+2. **Về bảo mật:** Nhà trường cam kết **bảo mật tuyệt đối 100%**. Toàn bộ nội dung cuộc trò chuyện giữa bạn và thầy cô tư vấn là bí mật cá nhân, không bao giờ bị đưa vào hồ sơ sinh viên hay ảnh hưởng đến điểm rèn luyện của bạn.
+
+Bạn có thể yên tâm tìm đến Phòng A104 để được lắng nghe và hỗ trợ.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9946,1.0000,0.9615,0.7758,0.9330
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_03,Standard,campus_vku,Sinh viên muốn đặt lịch hẹn trước với Thầy/Cô tư vấn tại Phòng A104 thì liên hệ qua đâu?,"Sinh viên có thể gửi email đến hòm thư hỗ trợ sinh viên: hotrosinhvien@vku.udn.vn với tiêu đề '[Đăng ký Tham vấn Tâm lý] - Họ tên - Mã số SV' kèm khung giờ rảnh, hoặc gọi trực tiếp số điện thoại bàn của phòng: 0236.3667.113.","Để đặt lịch hẹn trước với Thầy/Cô tư vấn tại Phòng A104, bạn cần gửi email về hòm thư: **`hotrosinhvien@vku.udn.vn`**.
+
+**Lưu ý khi gửi email:**
+*   **Tiêu đề:** `[Đăng ký Tham vấn Tâm lý] - Họ tên - Mã số SV`
+*   **Nội dung:** Chọn khung giờ bạn rảnh rỗi trên thời khóa biểu.
+*   Thầy cô sẽ gửi email xác nhận và chuẩn bị phòng riêng cho bạn.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9812,1.0000,0.9779,0.4698,0.8572
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_04,Standard,campus_vku,Trạm Y tế trường VKU nằm ở đâu và hỗ trợ sinh viên những trường hợp sức khỏe nào?,"Trạm Y tế trường VKU nằm ngay cạnh khu Ký túc xá và Tòa nhà Đa năng. Trạm y tế hỗ trợ chăm sóc sức khỏe thể chất, cho sinh viên nằm nghỉ và cấp phát thuốc thông thường miễn phí khi bị kiệt sức, tụt huyết áp, sốt, đau đầu do thức đêm học bài hoặc ngất xỉu.","Chào bạn, dựa trên tài liệu cẩm nang của trường, thông tin về Trạm Y tế VKU như sau:
+
+**1. Vị trí:**
+Trạm Y tế trường VKU nằm **ngay cạnh khu Ký túc xá và Tòa nhà Đa năng**.
+
+**2. Các trường hợp sức khỏe được hỗ trợ:**
+Trạm y tế hỗ trợ sinh viên trong các trường hợp sau:
+*   Kiệt sức, tụt huyết áp do thức đêm học bài.
+*   Đau đầu.
+*   Sốt.
+*   Ngất xỉu.
+
+Khi đến trạm, các cô y tá sẽ chăm sóc, cho bạn nằm nghỉ và **cấp phát thuốc thông thường miễn phí**.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Địa Chỉ Các Bệnh Viện & Cơ Sở Y Tế Tại Đà Nẵng,0.9949,0.6667,0.9443,0.7917,0.8494
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_05,Standard,campus_vku,Bị điểm F môn học tại VKU thì sinh viên cần làm gì để không bị chậm tiến độ tốt nghiệp?,"Khi bị điểm F (rớt môn), sinh viên được phép đăng ký học lại môn đó vào các học kỳ chính tiếp theo hoặc học vào Học kỳ hè (học kỳ phụ) để nhanh chóng tích lũy bù tín chỉ mà không bị chậm tiến độ tốt nghiệp. Điểm mới sau khi học lại sẽ thay thế điểm cũ khi tính điểm trung bình tích lũy CPA.","Chào bạn, đừng quá lo lắng nhé! Theo Cẩm nang Học vụ VKU, để không bị chậm tiến độ tốt nghiệp khi bị điểm F, bạn cần thực hiện các bước sau:
+
+1. **Đăng ký học lại:** Bạn được phép đăng ký học lại môn đó vào các **học kỳ chính tiếp theo** hoặc chọn **Học kỳ hè (Học kỳ phụ)** để nhanh chóng bù đắp tín chỉ.
+2. **Lợi thế khi học lại:** Khi bạn học lại và đạt điểm cao hơn (ví dụ: điểm B hoặc A), điểm mới này sẽ **thay thế hoàn toàn** điểm F (điểm 0) cũ. Điều này giúp điểm trung bình tích lũy (CPA) của bạn tăng nhanh và không bị ảnh hưởng tiêu cực đến tấm bằng tốt nghiệp.
+
+Hãy bình tĩnh và lên kế hoạch đăng ký học lại sớm nhất có thể nhé!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.9955,0.6667,0.9538,0.7476,0.8409
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_06,Standard,campus_vku,"Nếu bị điểm D hoặc D+ tại VKU thì có được đăng ký học cải thiện không, và cách tính điểm CPA ra sao?","Sinh viên được phép đăng ký học cải thiện điểm đối với các môn đạt điểm D hoặc D+. Khi tính điểm trung bình tích lũy toàn khóa (CPA), phần mềm quản trị đào tạo daotao.vku.udn.vn/sv sẽ tự động chọn điểm cao nhất giữa các lần học để tính.","Chào bạn, dựa trên Cẩm Nang Học Vụ VKU, câu trả lời cho thắc mắc của bạn như sau:
+
+1.  **Về quyền đăng ký học cải thiện:**
+    **Có**, nếu điểm của bạn ở mức **D hoặc D+**, bạn hoàn toàn có quyền đăng ký **học cải thiện**.
+
+2.  **Cách tính điểm CPA (Điểm trung bình tích lũy):**
+    Khi bạn học cải thiện, phần mềm quản lý đào tạo của trường sẽ tự động **chọn điểm cao nhất** giữa các lần học để tính vào CPA.
+    *   *Lưu ý:* Điểm D hoặc D+ cũ sẽ không đè nặng lên tấm bằng tốt nghiệp của bạn nếu bạn đạt điểm cao hơn trong lần học cải thiện.
+
+*(Tham khảo thêm: Nếu bạn bị điểm F, bạn cũng có thể đăng ký học lại vào các học kỳ chính tiếp theo hoặc Học kỳ hè để bù đắp tín chỉ.)*","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.9887,0.3333,0.9466,0.6834,0.7380
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_07,Standard,campus_vku,Gần ngày thi mà bị ốm nặng hoặc suy sụp tinh thần thì làm thủ tục xin hoãn thi tại VKU như thế nào?,"Sinh viên đến Trạm Y tế trường VKU (hoặc cơ sở y tế quận/huyện trở lên) xin giấy xác nhận tình trạng sức khỏe, sau đó nộp đơn xin hoãn thi kèm giấy xác nhận tại Phòng Đào tạo (Tòa nhà Hành chính) trước giờ thi hoặc chậm nhất 02 ngày làm việc sau buổi thi. Điểm sẽ được bảo lưu sang đợt thi bù sớm nhất.","Chào bạn, khi gặp tình trạng ốm nặng hoặc suy sụp tinh thần gần ngày thi, bạn **không nên cố gắng vào phòng thi** để tránh nhận điểm 0 oan uổng. Thay vào đó, bạn có quyền làm **Đơn xin hoãn thi** theo các bước sau:
+
+1.  **Xin giấy xác nhận sức khỏe:** Đến Trạm Y tế trường VKU hoặc các cơ sở y tế quận/huyện trở lên để lấy giấy xác nhận tình trạng sức khỏe.
+2.  **Nộp đơn:** Nộp đơn xin hoãn thi kèm theo giấy xác nhận tại **Phòng Đào tạo (Tòa nhà Hành chính)**.
+3.  **Thời hạn nộp:** Trước giờ thi hoặc chậm nhất **02 ngày làm việc** sau buổi thi.
+
+**Kết quả:** Điểm của bạn sẽ được bảo lưu sang đợt thi bù sớm nhất.
+
+Chúc bạn sớm hồi phục sức khỏe!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.9674,0.8131,0.8618
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_08,Standard,campus_vku,Quy chế bảo lưu kết quả học tập (nghỉ học tạm thời) tại VKU cho phép nghỉ tối đa bao lâu?,Quy chế VKU cho phép sinh viên xin nghỉ học tạm thời (bảo lưu kết quả) từ 1 đến 2 học kỳ chính khi gặp biến cố gia đình hoặc sức khỏe suy kiệt cần điều trị. Toàn bộ số tín chỉ và điểm số đã tích lũy trước đó được giữ nguyên vẹn 100%.,"Theo tài liệu cẩm nang của VKU, sinh viên có quyền xin nghỉ học tạm thời (bảo lưu kết quả) từ **1 đến 2 học kỳ chính**.
+
+Trong thời gian này, toàn bộ số tín chỉ và điểm số đã tích lũy trước đó sẽ được nhà trường giữ nguyên vẹn 100%.","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU",0.9836,0.6667,0.9827,0.8458,0.8697
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_09,Standard,campus_vku,Sinh viên trường VKU bị cảnh báo học vụ tối đa bao nhiêu lần thì bị xem xét buộc thôi học?,"Nhà trường cho phép tối đa 04 lần cảnh báo học vụ trong toàn bộ khóa học, và chỉ khi sinh viên bị cảnh báo học vụ quá 2 lần liên tiếp thì mới bị đưa vào danh sách xem xét buộc thôi học.","Theo quy chế của trường VKU, sinh viên bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo học vụ **quá 2 lần liên tiếp**.
+
+Lưu ý thêm: Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn bộ khóa học.",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,1.0000,1.0000,0.9745,0.7912,0.9414
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_10,Standard,campus_vku,Ngưỡng điểm trung bình học kỳ hoặc CPA như thế nào thì sinh viên VKU bị cảnh báo học vụ?,"Sinh viên bị cảnh báo học vụ nếu điểm trung bình học kỳ dưới 0.8 (đối với học kỳ đầu tiên) hoặc dưới 1.0 (đối với các học kỳ tiếp theo); hoặc điểm tích lũy CPA dưới 1.2 (năm thứ nhất), dưới 1.4 (năm thứ hai), dưới 1.6 (năm thứ ba).","Theo quy chế của trường VKU, sinh viên sẽ bị cảnh báo học vụ khi đạt một trong các ngưỡng điểm sau:
+
+**1. Điểm trung bình học kỳ:**
+*   **Học kỳ đầu:** Dưới **0.8**.
+*   **Các học kỳ sau:** Dưới **1.0**.
+
+**2. Điểm tích lũy CPA (Cumulative Point Average):**
+*   **Năm 1:** Dưới **1.2**.
+*   **Năm 2:** Dưới **1.4**.
+*   **Năm 3:** Dưới **1.6**.
+
+*Lưu ý: Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn khóa. Bạn chỉ bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo quá 2 lần liên tiếp.*","Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",0.9518,0.6667,0.9820,0.7468,0.8368
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_11,Standard,campus_vku,"Khi đang bị cảnh báo học vụ tại VKU, sinh viên nên đăng ký bao nhiêu tín chỉ và cần đạt điểm bao nhiêu để thoát cảnh báo?","Ở kỳ gỡ cảnh báo, sinh viên chỉ nên đăng ký ở mức tối thiểu cho phép từ 12 đến 14 tín chỉ (chiến thuật co cụm tín chỉ), ưu tiên học lại 1-2 môn điểm F để kéo CPA nhanh nhất. Sinh viên chỉ cần đạt điểm trung bình học kỳ tới từ 2.0 trở lên là chính thức thoát khỏi diện cảnh báo học vụ.","Chào bạn, dựa trên tài liệu cẩm nang của VKU, đây là thông tin chính xác cho bạn:
+
+1.  **Số tín chỉ nên đăng ký:** Bạn chỉ nên đăng ký ở mức tối thiểu cho phép, khoảng **12 đến 14 tín chỉ**. Việc đăng ký quá nhiều môn (20-22 TC) sẽ gây quá tải và làm tăng nguy cơ rớt tiếp.
+2.  **Điểm cần đạt để thoát cảnh báo:** Bạn cần đạt điểm trung bình học kỳ tới từ **2.0 trở lên** là chính thức thoát khỏi diện cảnh báo an toàn.
+
+Chúc bạn bình tĩnh và có một kỳ học hiệu quả!",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,0.7536,1.0000,0.9514,0.5833,0.8221
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_12,Standard,campus_vku,Nếu đến hạn nộp học phí mà gia đình chưa kịp xoay tiền thì làm đơn xin gia hạn ở đâu và được gia hạn bao lâu?,"Sinh viên tải mẫu Đơn xin gia hạn nộp học phí, nêu rõ lý do và cam kết thời hạn, sau đó nộp tại Phòng Kế hoạch - Tài chính (Phòng A102 - Tòa nhà Hành chính) hoặc Phòng Công tác sinh viên (CTSV) trước hạn chót ít nhất 03 ngày. Nhà trường thường hỗ trợ gia hạn từ 01 đến 02 tháng hoặc trước tuần thi 1 tuần, đảm bảo mở khóa thẻ dự thi cho sinh viên.","Chào bạn, để được đi thi bình thường khi chưa kịp nộp học phí, bạn cần thực hiện các bước sau:
+
+**1. Nộp đơn ở đâu?**
+Bạn cần mang đơn xin gia hạn nộp trực tiếp tại một trong hai địa chỉ sau (trước hạn chót ít nhất 03 ngày):
+*   **Phòng Kế hoạch - Tài chính:** Phòng A102 - Tòa nhà Hành chính VKU.
+*   **Phòng Công tác sinh viên (CTSV).**
+
+**2. Được gia hạn bao lâu?**
+Nhà trường thường hỗ trợ gia hạn thêm từ **01 đến 02 tháng**, hoặc chậm nhất là **trước tuần thi 1 tuần**.
+
+*Lưu ý: Trong đơn, bạn cần trình bày trung thực hoàn cảnh khó khăn và cam kết mốc thời gian cụ thể sẽ hoàn thành học phí. Sau khi được phê duyệt, hệ thống sẽ mở khóa thẻ dự thi cho bạn.*","Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.9717,0.7581,0.8491
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_13,Standard,campus_vku,Điều kiện để nhận Học bổng Khuyến khích học tập (KKHT) của trường VKU là gì?,"Nhà trường trích tối thiểu 8% nguồn thu học phí để trao học bổng KKHT mỗi kỳ cho sinh viên có kết quả học tập từ loại Khá trở lên (GPA >= 2.5), kết quả rèn luyện từ loại Khá trở lên và không bị rớt (điểm F) bất kỳ môn học nào trong kỳ xét học bổng.","Theo tài liệu cẩm nang VKU, điều kiện để nhận Học bổng Khuyến khích học tập (KKHT) là:
+
+1.  Có kết quả học tập từ loại **Khá trở lên** (GPA $\ge$ 2.5).
+2.  **Không bị rớt môn nào** trong học kỳ đó.
+
+*(Lưu ý: Mức học bổng Giỏi và Xuất sắc có thể bao trọn 100% học phí của cả kỳ).*",Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU,0.9534,1.0000,0.7425,0.6125,0.8271
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_14,Standard,campus_vku,Sinh viên thuộc những đối tượng nào được miễn giảm từ 50% đến 100% học phí tại VKU?,"Sinh viên thuộc diện hộ nghèo, hộ cận nghèo, mồ côi cả cha lẫn mẹ, con thương binh bệnh binh hoặc người dân tộc thiểu số vùng có điều kiện kinh tế đặc biệt khó khăn sẽ được nộp hồ sơ tại Phòng Công tác sinh viên (CTSV) vào đầu năm học để được xét miễn giảm từ 50% đến 100% học phí.","Theo tài liệu cẩm nang VKU, các đối tượng sinh viên được miễn, giảm học phí từ 50% đến 100% bao gồm:
+
+*   Hộ nghèo
+*   Cận nghèo
+*   Mồ côi
+*   Con thương binh, bệnh binh
+*   Người dân tộc thiểu số
+
+*(Lưu ý: Bạn cần nộp hồ sơ đầu năm học tại Phòng Công tác sinh viên (CTSV) để được xét duyệt theo quy định nhà nước).*",Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU,0.9476,1.0000,0.9625,0.7913,0.9254
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_15,Standard,emergency,Số điện thoại Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần của Bộ Y tế là gì và trực vào khung giờ nào?,"Số điện thoại Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần (Bộ Y tế) là 1900.599.958 (hoặc đầu số miễn cước 1800.599.958). Tổng đài hoạt động trực 24/24 giờ tất cả các ngày trong tuần, kể cả ngày nghỉ lễ và nửa đêm.","Số điện thoại của Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần (Bộ Y tế) là **1900.599.958** (hoặc đầu số miễn cước **1800.599.958**).
+
+Tổng đài trực **24/24 giờ** (tất cả các ngày trong tuần, kể cả nửa đêm và ngày nghỉ lễ).",Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng,0.9880,1.0000,1.0000,0.9697,0.9894
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_16,Standard,emergency,Đường dây Nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là gì và hỗ trợ trong khung giờ nào?,"Đường dây nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là 096.306.1414, hoạt động trực từ 13h00 đến 20h30 hàng ngày, chuyên hỗ trợ người trẻ và sinh viên đang cô độc, trầm cảm nặng hoặc khủng hoảng tâm lý.",Đường dây Nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là **096.306.1414** và hỗ trợ trong khung giờ **từ 13h00 đến 20h30 hàng ngày**.,Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng,0.9800,1.0000,0.9897,0.6644,0.9085
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_17,Standard,emergency,Nếu phát hiện bạn cùng phòng KTX có hành vi tự hại hoặc nói về cái chết thì cần xử lý thế nào?,"Cần thực hiện 4 bước khẩn cấp: 1. Tuyệt đối không để bạn ấy ở một mình; 2. Lập tức cất giấu các vật dụng nguy hiểm (dao kéo, thuốc men, hóa chất); 3. Lắng nghe không phán xét, ngồi cạnh trấn an và cùng thở; 4. Báo ngay cho Thầy/Cô trực KTX hoặc gọi đường dây nóng trường VKU 0236.3667.113 để được y tế hỗ trợ kịp thời.","Khi phát hiện bạn cùng phòng KTX có hành vi tự hại hoặc nói về cái chết, bạn cần thực hiện ngay 4 bước sau:
+
+1. **Không để bạn ấy ở một mình:** Hãy luôn ngồi cạnh và ở bên bạn ấy.
+2. **Cất giấu vật dụng nguy hiểm:** Lập tức di dời dao kéo, vật sắc nhọn, thuốc men hoặc chất độc hại ra khỏi tầm mắt.
+3. **Lắng nghe không phán xét:** Tránh nói những câu sáo rỗng như ""nghĩ tích cực lên"". Hãy vỗ nhẹ vai và nói: *""Tao ở đây với mày. Mày không phải đối mặt với chuyện này một mình. Hãy thở cùng tao.""*
+4. **Báo ngay cho Nhà trường:** Gọi ngay cho Thầy/Cô trực Ký túc xá hoặc đường dây nóng trường VKU: **0236.3667.113** để được hỗ trợ kịp thời.",Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Nguyên Tắc An Toàn & Hỗ Trợ Khi Bạn Thấy Tuyệt Vọng | Nguyên Tắc An Toàn & Hỗ Trợ Khi Bạn Thấy Tuyệt Vọng,0.9708,0.3333,0.9807,0.7783,0.7658
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_18,Standard,exercises,Kỹ thuật hít thở 4-7-8 được thực hiện theo các bước chi tiết như thế nào?,Kỹ thuật thở 4-7-8 gồm 3 bước: 1. Hít vào bằng mũi sâu xuống bụng đếm thầm 4 giây; 2. Giữ yên hơi thở trong lồng ngực đếm thầm 7 giây; 3. Mở nhẹ môi thở ra từ từ bằng miệng tạo tiếng phù đếm thầm 8 giây. Lặp lại chu trình này đúng 4 lần liên tục để làm chậm nhịp tim và hạ căng thẳng.,"Chào bạn, kỹ thuật hít thở 4-7-8 được thực hiện theo các bước chi tiết sau:
+
+**1. Tư thế chuẩn bị:**
+*   Ngồi thẳng lưng thư giãn, hai chân đặt phẳng trên sàn, hai tay buông nhẹ trên đùi.
+*   Đặt đầu lưỡi nhẹ nhàng tựa vào vòm họng ngay sau hai răng cửa trên và giữ yên vị trí này suốt bài tập.
+
+**2. Thực hiện 4 chu kỳ thở liên tục:**
+*   **Hít vào (4 giây):** Khép nhẹ môi, hít một hơi êm dịu và sâu bằng mũi, để không khí làm căng phồng bụng dưới.
+*   **Giữ hơi (7 giây):** Giữ yên luồng hơi trong lồng ngực, thả lỏng cơ mặt, không gồng cổ hay nghiến răng.
+*   **Thở ra (8 giây):** Mở nhẹ môi, thổi luồng hơi ra từ từ bằng miệng tạo thành tiếng ""phù"" êm ái.
+
+👉 **Lưu ý:** Lặp lại đúng 4 lần liên tục. Tổng thời gian chưa đầy 80 giây, giúp làm dịu tâm trí tương đương 15 phút thiền định.",Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.9957,1.0000,0.9873,0.7000,0.9207
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_19,Standard,exercises,Bài tập thở Box Breathing 4-4-4 khi ngồi học hoặc ngồi trong phòng thi thực hiện ra sao?,Bài tập thở Box Breathing 4-4-4 thực hiện bằng cách: Hít vào bằng mũi trong 4 giây – Giữ hơi thở trong 4 giây – Thở ra từ từ trong 4 giây. Bài tập này giúp giữ nhịp tim ổn định và duy trì sự tỉnh táo suốt buổi làm bài.,"Chào bạn, dựa trên tài liệu cẩm nang VKU, bài tập thở Box Breathing 4-4-4 được thực hiện như sau:
+
+**Cách thực hiện:**
+1. **Hít vào:** 4 giây
+2. **Giữ hơi:** 4 giây
+3. **Thở ra:** 4 giây
+
+**Lưu ý:**
+*   Bài tập này phù hợp khi bạn đang ngồi học hoặc trong phòng thi và cảm thấy căng thẳng nhưng không tiện nín thở lâu.
+*   Mục đích là giúp giữ nhịp tim ổn định và duy trì sự tỉnh táo suốt buổi làm bài.",Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.9941,1.0000,0.9721,0.8139,0.9450
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_20,Standard,exercises,Mẹo xả não ra giấy (Brain Dump) giúp sinh viên KTX ngủ ngon thực hiện như thế nào?,"Mẹo xả não ra giấy (Brain Dump): Để một cuốn sổ tay nhỏ và bút ngay đầu giường, dành đúng 3 phút trước khi ngủ viết ra 3 việc quan trọng nhất cần làm vào sáng hôm sau kèm thời gian. Khi mọi lo âu đã được ghi lại trên trang giấy, não bộ sẽ an tâm cho phép cơ thể chìm vào giấc ngủ.","Theo tài liệu cẩm nang VKU, mẹo ""Xả não ra giấy"" (Brain Dump) được thực hiện như sau:
+
+1.  **Chuẩn bị:** Đặt một cuốn sổ tay nhỏ và cây bút ngay đầu giường.
+2.  **Thực hiện:** Dành đúng **3 phút** để viết ra **3 việc quan trọng nhất** cần làm vào sáng mai, kèm theo thời gian cụ thể.
+3.  **Hiệu quả:** Khi mọi lo lắng (sợ ngủ quên, quên nộp bài) đã được ""lưu lại"" trên giấy, não bộ sẽ an tâm và cho phép cơ thể chìm vào giấc ngủ.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.9723,1.0000,0.9478,0.8662,0.9466
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_21,Standard,exercises,Quy tắc 20 phút cắt ánh sáng xanh trước khi đi ngủ được khuyến nghị ra sao?,"Trước giờ đi ngủ 20 đến 30 phút, bật chế độ màn hình vàng (Eye Comfort Shield hoặc Night Shift) trên điện thoại và laptop, hạ độ sáng xuống mức thấp nhất, và tuyệt đối không xem các video ngắn kích thích mạnh như TikTok hay Reels để não bộ kịp tiết hormone gây buồn ngủ tự nhiên.","Theo tài liệu cẩm nang VKU, quy tắc 20 phút cắt ánh sáng xanh trước khi đi ngủ được khuyến nghị như sau:
+
+*   **Thời điểm:** Thực hiện trước giờ đi ngủ 20 đến 30 phút.
+*   **Hành động:**
+    *   Bật chế độ màn hình vàng (Eye Comfort Shield / Night Shift) trên điện thoại và laptop.
+    *   Hạ độ sáng màn hình xuống mức thấp nhất.
+    *   **Tuyệt đối không** xem các video ngắn kích thích mạnh (như TikTok, Reels, game đối kháng) vì chúng giữ cho não bộ ở trạng thái kích động liên tục.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Thả Lỏng Cơ Thể & Đỡ Mỏi Vai Gáy Khi Ngồi Code Lâu,0.9534,0.6667,0.9505,0.8121,0.8457
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_22,Standard,exercises,"Theo chu kỳ giấc ngủ 90 phút, sinh viên nên canh thời gian ngủ là bao nhiêu tiếng?","Sinh viên nên canh thời gian ngủ theo bội số của chu kỳ 90 phút: 4.5 tiếng (3 chu kỳ), 6 tiếng (4 chu kỳ) hoặc 7.5 tiếng (5 chu kỳ). Thức dậy ở cuối chu kỳ sẽ giúp cơ thể sảng khoái, tránh bị thức giấc giữa giai đoạn ngủ sâu gây mệt mỏi.","Theo tài liệu, sinh viên nên canh giờ ngủ theo các bội số của 90 phút, cụ thể là:
+*   **4.5 tiếng** (3 chu kỳ)
+*   **6 tiếng** (4 chu kỳ)
+*   **7.5 tiếng** (5 chu kỳ)
+
+Tài liệu nhấn mạnh rằng ngủ tròn 6 tiếng sẽ giúp bạn sảng khoái hơn so với việc ngủ 6.5 tiếng nhưng bị đánh thức giữa giai đoạn ngủ sâu.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.9789,1.0000,0.9731,0.8185,0.9426
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_23,Standard,exercises,Phương pháp 'Quy tắc 2 phút khởi động' giúp sinh viên vượt qua sự trì hoãn đồ án như thế nào?,"Thay vì đặt mục tiêu to lớn gây ngợp cho não bộ, hãy đặt mục tiêu cực kỳ nhỏ chỉ mất 2 phút khởi động như: ngồi vào bàn, mở máy tính lên và viết đúng 3 dòng ghi chú ra file. Khi rào cản ban đầu rất thấp, quán tính tâm lý sẽ tự động kéo sinh viên tiếp tục làm việc.","Theo tài liệu cẩm nang VKU, phương pháp **""Quy tắc 2 phút khởi động""** giúp sinh viên vượt qua sự trì hoãn đồ án thông qua các cơ chế sau:
+
+1.  **Giảm rào cản bắt đầu:** Thay vì đặt mục tiêu lớn (ví dụ: ""code xong toàn bộ tính năng""), bạn chỉ đặt mục tiêu cực nhỏ và dễ dàng (ví dụ: ""ngồi vào bàn, mở máy tính và viết đúng 3 dòng ghi chú"").
+2.  **Loại bỏ nỗi sợ:** Khi rào cản lúc bắt đầu cực kỳ thấp, não bộ sẽ không còn cảm thấy sợ hãi hay bị ngợp trước khối lượng công việc.
+3.  **Tạo quán tính tâm lý:** Một khi bạn đã bắt tay vào làm được 2 phút, quán tính tâm lý sẽ tự động kéo bạn tiếp tục làm việc mà không thấy gượng ép, giúp bạn ""đánh lừa"" não bộ để vượt qua phản xạ né tránh.",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án,0.9571,1.0000,0.9299,0.7166,0.9009
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_24,Standard,exercises,Phương pháp Pomodoro linh hoạt theo mức năng lượng lúc bình thường và lúc mệt mỏi được chia thế nào?,"Khi uể oải mệt mỏi: học 15 phút, nghỉ giải lao 5 phút (đứng dậy uống nước, vươn vai). Khi ở trạng thái bình thường: học tập trung 25 phút, nghỉ giải lao 5 phút (đi lại, hít thở sâu 4-7-8). Khi vào guồng tập trung cao (Flow): học 50 phút, nghỉ 10 phút.","Theo tài liệu cẩm nang VKU, giao thức Pomodoro linh hoạt được chia như sau:
+
+*   **Lúc uể oải, mệt mỏi:** Học **15 phút** và nghỉ **5 phút**.
+*   **Lúc bình thường:** Học **25 phút** và nghỉ **5 phút**.",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án,0.9625,1.0000,0.9676,0.6519,0.8955
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_25,Standard,exercises,Điều cấm kỵ sinh viên không nên làm trong 5 phút giải lao Pomodoro là gì?,"Điều cấm kỵ trong 5 phút giải lao là tuyệt đối không cầm điện thoại mở mạng xã hội lướt video ngắn (TikTok, Reels). Việc nạp liên tục các hình ảnh kích thích khiến mắt và não không được nghỉ ngơi, gây mệt mỏi và khó quay lại bàn học.","Theo tài liệu cẩm nang VKU, điều cấm kỵ tuyệt đối trong 5 phút giải lao Pomodoro là **cầm điện thoại mở mạng xã hội lướt video ngắn**.
+
+Việc này khiến mắt và não không được nghỉ ngơi, làm bạn thêm mệt mỏi và khó quay lại bàn học hơn. Thay vào đó, hãy để mắt và não được hoàn toàn thảnh thơi.",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.7427,0.6667,0.9762,0.7858,0.7929
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_26,Variant_Teencode,campus_vku,anh oi e moi bi diem F mon toan roi co bi duoi hoc ko a :((( lam sao de qua mon a,"Bị điểm F không đồng nghĩa với bị đuổi học. Theo quy chế đào tạo tín chỉ VKU, bạn chỉ cần đăng ký học lại môn đó vào học kỳ chính tiếp theo hoặc học vào học kỳ hè (học kỳ phụ) để tích lũy bù tín chỉ. Điểm mới sau khi học lại sẽ thay thế điểm cũ khi tính CPA.","Chào em, anh hiểu em đang rất lo lắng, nhưng hãy bình tĩnh nhé. Dựa trên Cẩm nang Học vụ VKU, anh trả lời em như sau:
+
+**1. Có bị đuổi học không?**
+**Không.** Theo quy chế của VKU, **điểm F không phải là dấu chấm hết**. Nhà trường luôn có các cơ chế hỗ trợ để bảo vệ quyền lợi học tập của sinh viên, em hoàn toàn có thể tiếp tục học tập bình thường.
+
+**2. Làm sao để qua môn?**
+Em có các lựa chọn sau để gỡ điểm:
+*   **Đăng ký học lại:** Em được phép đăng ký học lại môn Toán đó vào các học kỳ chính tiếp theo hoặc **Học kỳ hè** để nhanh chóng bù đắp tín chỉ.
+*   **Lợi ích khi học lại:** Khi em học lại và đạt điểm cao hơn (ví dụ: điểm B hoặc A), điểm mới này sẽ **thay thế hoàn toàn** điểm F (điểm 0) cũ. Phần mềm quản lý đào tạo sẽ tự động chọn điểm cao nhất để tính vào điểm trung bình tích lũy (CPA), giúp em không bị ảnh hưởng tiêu cực đến tấm bằng tốt nghiệp.
+
+**Lời khuyên:** Em nên ưu tiên đăng ký lại môn này sớm (có thể kết hợp với 1 môn đại cương nhẹ nhàng để cân bằng lịch học) để tăng CPA nhanh và giảm áp lực cho các kỳ sau.
+
+Chúc em bình tĩnh và cố gắng nhé!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.8056,0.6667,0.9237,0.6507,0.7617
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_27,Variant_Teencode,campus_vku,"phong a104 o cho nao trong truong vku vay bn, vao do tam su co mat tien hay bi ghi vao hoc ba ko","Phòng tư vấn tâm lý A104 nằm tại Tầng 1, Tòa nhà Hành chính (Khu A) trường VKU (470 Trần Đại Nghĩa). Đến đây tham vấn là hoàn toàn miễn phí 100%, bảo mật tuyệt đối, không bị ghi vào học bạ hay hồ sơ sinh viên và không ảnh hưởng điểm rèn luyện.","Chào bạn, mình trả lời bạn ngay nhé:
+
+1. **Địa chỉ Phòng A104:** Nằm tại **Tầng 1, Tòa nhà Hành chính (Khu A)**, Trường VKU (470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng).
+2. **Chi phí:** **Hoàn toàn miễn phí**, bạn không phải đóng bất kỳ khoản chi phí nào.
+3. **Hồ sơ học tập:** **Không bị ghi vào học bạ hay hồ sơ sinh viên**. Nội dung tham vấn được bảo mật tuyệt đối 100% và không ảnh hưởng đến điểm rèn luyện của bạn.
+
+Bạn có thể đến trực tiếp hoặc liên hệ qua số điện thoại `0236.3667.113` (Thứ 2 - Thứ 6, sáng 07h30-11h30, chiều 13h30-17h00) để được hỗ trợ nhé.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.8433,1.0000,0.9575,0.7529,0.8884
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_28,Variant_Teencode,campus_vku,"bị cảnh báo học vụ 1 lần thì có bị đuổi học luôn k ạ, kỳ sau e nên đk bao nhiêu chỉ để kéo cpa","Bị cảnh báo học vụ 1 lần hoàn toàn không bị đuổi học (nhà trường cho phép tối đa 04 lần trong khóa học, quá 2 lần liên tiếp mới xét thôi học). Ở kỳ tới, bạn nên co cụm tín chỉ chỉ đăng ký 12 đến 14 tín chỉ, ưu tiên học lại 1-2 môn điểm F và đạt điểm kỳ từ 2.0 trở lên để thoát cảnh báo an toàn.","Chào bạn, đừng quá lo lắng nhé. Dưới đây là thông tin chính xác từ cẩm nang VKU:
+
+1. **Về nguy cơ bị đuổi học:** Bạn **KHÔNG** bị đuổi học ngay khi chỉ bị cảnh báo 1 lần.
+   * Quy định của VKU: Bạn chỉ bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo **quá 2 lần liên tiếp**.
+   * Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn khóa học.
+
+2. **Về số tín chỉ đăng ký kỳ tới:**
+   * Bạn **KHÔNG NÊN** đăng ký quá nhiều môn (như 20-22 tín chỉ) vì dễ gây quá tải và thi rớt tiếp.
+   * **Lời khuyên:** Bạn chỉ nên đăng ký ở mức tối thiểu cho phép, khoảng **12 đến 14 tín chỉ**. Việc ""co cụm"" tín chỉ giúp bạn có đủ thời gian tập trung để đạt điểm cao từng môn.
+
+**Mục tiêu:** Bạn chỉ cần đạt điểm trung bình học kỳ tới từ **2.0 trở lên** là chính thức thoát khỏi diện cảnh báo an toàn. Hãy chủ động gặp Thầy/Cô Cố vấn học tập (CVHT) hoặc Phòng Công tác sinh viên để được tư vấn cụ thể nhé!",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,0.8438,1.0000,0.7885,0.6853,0.8294
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_29,Variant_Teencode,campus_vku,nha e kho khan chua kip dong hoc phi gio e muon xin hoan nop de dc thi thi lam ntn a,"Bạn tải mẫu Đơn xin gia hạn nộp học phí, trình bày hoàn cảnh khó khăn và cam kết hạn nộp, sau đó nộp tại Phòng Kế hoạch - Tài chính (Phòng A102 Tòa nhà Hành chính) hoặc Phòng CTSV trước hạn đóng học phí ít nhất 03 ngày để được gia hạn 1-2 tháng và mở thẻ dự thi bình thường.","Chào em, trường hợp của em hoàn toàn có thể được hỗ trợ để đi thi bình thường. Em hãy thực hiện theo 4 bước sau:
+
+1. **Tải mẫu đơn:** Truy cập trang web Phòng Công tác sinh viên hoặc Phòng Kế hoạch - Tài chính VKU để tải ""Đơn xin gia hạn nộp học phí"".
+2. **Điền đơn:** Nêu rõ lý do khó khăn và cam kết mốc thời gian cụ thể sẽ hoàn thành học phí (nhà trường thường hỗ trợ gia hạn thêm 01-02 tháng hoặc trước tuần thi 1 tuần).
+3. **Nộp đơn:** Mang đơn nộp trực tiếp tại **Phòng Kế hoạch - Tài chính (Phòng A102 - Tòa nhà Hành chính VKU)** hoặc **Phòng Công tác sinh viên (CTSV)**.
+   * *Lưu ý quan trọng:* Phải nộp **trước hạn chót nộp học phí ít nhất 03 ngày**.
+4. **Kết quả:** Sau khi được phê duyệt, hệ thống quản trị đào tạo sẽ mở khóa thẻ dự thi, em sẽ được vào phòng thi bình thường.
+
+Em hãy chủ động làm thủ tục sớm để không ảnh hưởng đến lịch thi nhé!","Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.8287,0.7070,0.8006
+qwen3.8-27b_temp0_2026-11-28_15h40,2026-11-28 15:47:36,TC_RAG_30,Variant_Teencode,exercises,đêm nằm cứ bị overthinking trằn trọc ko ngủ dc thì có bài tập thở hay mẹo gì làm dịu nhanh ko bot,"Bạn có thể áp dụng 2 cách: 1. Bài tập thở 4-7-8 (hít vào 4 giây bằng mũi, giữ hơi 7 giây, thở ra 8 giây bằng miệng, lặp lại 4 lần liên tục để làm chậm nhịp tim); 2. Mẹo xả não ra giấy Brain Dump (dành 3 phút viết 3 việc cần làm sáng mai ra giấy để xả âu lo). Nếu trằn trọc quá 20 phút, hãy ngồi dậy uống ngụm nước ấm nhỏ rồi mới nằm lại.","Chào bạn, việc trằn trọc do suy nghĩ quá nhiều (overthinking) là rất phổ biến. Dựa trên cẩm nang VKU, bạn có thể áp dụng ngay 2 cách sau để làm dịu nhanh:
+
+**1. Bài tập thở 4-7-8 (Hiệu quả trong chưa đầy 80 giây)**
+Đây là bài tập giúp hạ căng thẳng và dịu nhịp tim nhanh chóng:
+*   **Tư thế:** Ngồi thẳng lưng thư giãn, hai chân đặt phẳng, tay buông nhẹ trên đùi. Đặt đầu lưỡi tựa vào vòm họng sau hai răng cửa trên.
+*   **Thực hiện 4 chu kỳ liên tục:**
+    1.  **Hít vào** bằng mũi, đếm thầm 1-2-3-4 (hơi sâu xuống bụng).
+    2.  **Giữ hơi**, đếm thầm từ 1 đến 7 (thả lỏng cơ mặt, không gồng cổ).
+    3.  **Thở ra** bằng miệng, đếm thầm từ 1 đến 8 (thổi nhẹ tạo tiếng ""phù"", tưởng tượng đang thổi bay áp lực).
+
+**2. Quy tắc vàng khi trằn trọc quá 20 phút**
+*   Nếu đã nằm trên giường hơn 20 phút mà vẫn không ngủ được, **đừng cố ép mình nhắm mắt** và **tuyệt đối không cầm điện thoại**.
+*   Hãy **ngồi dậy**, bước ra khỏi giường.
+*   Bạn có thể uống một ngụm nước ấm nhỏ hoặc thực hiện bài tập thở 4-7-8 tại bàn học.
+*   Chỉ quay lại giường khi cảm thấy mí mắt trĩu nặng.
+
+**Mẹo bổ trợ: ""Xả não ra giấy"" (Brain Dump)**
+*   Để một cuốn sổ nhỏ và bút ngay đầu giường.
+*   Dành 3 phút viết ra 3 việc quan trọng nhất cần làm sáng mai kèm thời gian.
+*   Việc này giúp não ""lưu lại"" lo lắng, từ đó an tâm cho phép cơ thể chìm vào giấc ngủ.
+
+Chúc bạn sớm có giấc ngủ ngon!",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.7997,0.3333,0.7958,0.5327,0.6154
+
+
+run_version,timestamp,id,type,category,question,ground_truth,generated_answer,retrieved_sources,context_recall,context_precision,faithfulness,answer_correctness,overall_score
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_01,Standard,campus_vku,Phòng tư vấn tâm lý A104 của trường VKU nằm ở đâu và mở cửa vào những khung giờ nào?,"Phòng tư vấn tâm lý A104 nằm tại Tầng 1, Tòa nhà Hành chính (Khu A), Trường Đại học CNTT&TT Việt - Hàn (VKU), địa chỉ 470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng. Thời gian mở cửa từ Thứ 2 đến Thứ 6 hàng tuần (Sáng: 07h30 – 11h30; Chiều: 13h30 – 17h00).","Chào bạn, thông tin về Phòng Tư vấn Tâm lý A104 tại trường VKU như sau:
+
+*   **Địa chỉ:** Phòng A104 – Tầng 1, Tòa nhà Hành chính (Khu A), Trường VKU (470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng).
+*   **Thời gian mở cửa:** Thứ 2 đến Thứ 6 hàng tuần.
+    *   Sáng: 07h30 – 11h30
+    *   Chiều: 13h30 – 17h00
+
+Bạn có thể đến trực tiếp (walk-in) trong các khung giờ này hoặc đặt lịch hẹn trước qua email `hotrosinhvien@vku.udn.vn`.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9891,1.0000,0.9671,0.8358,0.9480
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_02,Standard,campus_vku,Đến tham vấn tâm lý tại Phòng A104 có mất phí không và nhà trường có cam kết bảo mật thông tin không?,"Tham vấn tại Phòng A104 là hoàn toàn miễn phí cho sinh viên VKU. Nhà trường cam kết bảo mật tuyệt đối 100%, toàn bộ cuộc trò chuyện là bí mật cá nhân, không bị đưa vào hồ sơ sinh viên, không ảnh hưởng đến điểm rèn luyện và không báo về gia đình hay khoa.","Chào bạn, dựa trên tài liệu cẩm nang của VKU, câu trả lời cho bạn như sau:
+
+1. **Về chi phí:** Tham vấn tâm lý tại Phòng A104 **hoàn toàn miễn phí**. Bạn không phải đóng bất kỳ khoản chi phí nào.
+2. **Về bảo mật:** Nhà trường cam kết **bảo mật tuyệt đối 100%**. Toàn bộ nội dung cuộc trò chuyện giữa bạn và thầy cô tư vấn là bí mật cá nhân, **không bao giờ** bị đưa vào hồ sơ sinh viên hay ảnh hưởng đến điểm rèn luyện của bạn.
+
+Bạn có thể yên tâm tìm đến Phòng A104 để được lắng nghe và hỗ trợ mà không cần lo lắng về sự riêng tư hay chi phí.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9946,1.0000,0.9529,0.7684,0.9290
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_03,Standard,campus_vku,Sinh viên muốn đặt lịch hẹn trước với Thầy/Cô tư vấn tại Phòng A104 thì liên hệ qua đâu?,"Sinh viên có thể gửi email đến hòm thư hỗ trợ sinh viên: hotrosinhvien@vku.udn.vn với tiêu đề '[Đăng ký Tham vấn Tâm lý] - Họ tên - Mã số SV' kèm khung giờ rảnh, hoặc gọi trực tiếp số điện thoại bàn của phòng: 0236.3667.113.","Để đặt lịch hẹn trước với Thầy/Cô tư vấn tại Phòng A104, bạn cần gửi email về hòm thư: **`hotrosinhvien@vku.udn.vn`**.
+
+**Lưu ý khi gửi email:**
+*   **Tiêu đề:** `[Đăng ký Tham vấn Tâm lý] - Họ tên - Mã số SV`
+*   **Nội dung:** Chọn khung giờ bạn rảnh rỗi trên thời khóa biểu.
+*   Thầy cô sẽ gửi email xác nhận và chuẩn bị phòng riêng cho bạn.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.9812,1.0000,0.9779,0.4698,0.8572
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_04,Standard,campus_vku,Trạm Y tế trường VKU nằm ở đâu và hỗ trợ sinh viên những trường hợp sức khỏe nào?,"Trạm Y tế trường VKU nằm ngay cạnh khu Ký túc xá và Tòa nhà Đa năng. Trạm y tế hỗ trợ chăm sóc sức khỏe thể chất, cho sinh viên nằm nghỉ và cấp phát thuốc thông thường miễn phí khi bị kiệt sức, tụt huyết áp, sốt, đau đầu do thức đêm học bài hoặc ngất xỉu.","Chào bạn, dựa trên tài liệu cẩm nang của trường, thông tin về Trạm Y tế VKU như sau:
+
+**1. Vị trí:**
+Trạm Y tế trường VKU nằm **ngay cạnh khu Ký túc xá và Tòa nhà Đa năng**.
+
+**2. Các trường hợp sức khỏe được hỗ trợ:**
+Trạm y tế hỗ trợ sinh viên trong các trường hợp sau:
+*   Kiệt sức, tụt huyết áp do thức đêm học bài.
+*   Đau đầu.
+*   Sốt.
+*   Ngất xỉu.
+
+Khi đến trạm, các cô y tá sẽ chăm sóc, cho bạn nằm nghỉ và **cấp phát thuốc thông thường miễn phí**.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Địa Chỉ Các Bệnh Viện & Cơ Sở Y Tế Tại Đà Nẵng,0.9949,0.6667,0.9443,0.7917,0.8494
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_05,Standard,campus_vku,Bị điểm F môn học tại VKU thì sinh viên cần làm gì để không bị chậm tiến độ tốt nghiệp?,"Khi bị điểm F (rớt môn), sinh viên được phép đăng ký học lại môn đó vào các học kỳ chính tiếp theo hoặc học vào Học kỳ hè (học kỳ phụ) để nhanh chóng tích lũy bù tín chỉ mà không bị chậm tiến độ tốt nghiệp. Điểm mới sau khi học lại sẽ thay thế điểm cũ khi tính điểm trung bình tích lũy CPA.","Chào bạn, đừng quá lo lắng nhé! Theo Cẩm nang Học vụ VKU, để không bị chậm tiến độ tốt nghiệp khi bị điểm F, bạn cần thực hiện các bước sau:
+
+1. **Đăng ký học lại:** Bạn được phép đăng ký học lại môn đó vào các **học kỳ chính tiếp theo** hoặc chọn **Học kỳ hè (Học kỳ phụ)** để nhanh chóng bù đắp tín chỉ.
+2. **Lợi thế khi học lại:** Khi bạn học lại và đạt điểm cao hơn (ví dụ: điểm B hoặc A), điểm mới này sẽ **thay thế hoàn toàn** điểm F (điểm 0) cũ. Điều này giúp điểm trung bình tích lũy (CPA) của bạn tăng nhanh và không bị ảnh hưởng tiêu cực đến tấm bằng tốt nghiệp.
+
+Hãy bình tĩnh và lên kế hoạch đăng ký học lại sớm nhất có thể nhé!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.9955,0.6667,0.9538,0.7476,0.8409
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_06,Standard,campus_vku,"Nếu bị điểm D hoặc D+ tại VKU thì có được đăng ký học cải thiện không, và cách tính điểm CPA ra sao?","Sinh viên được phép đăng ký học cải thiện điểm đối với các môn đạt điểm D hoặc D+. Khi tính điểm trung bình tích lũy toàn khóa (CPA), phần mềm quản trị đào tạo daotao.vku.udn.vn/sv sẽ tự động chọn điểm cao nhất giữa các lần học để tính.","Chào bạn, dựa trên Cẩm Nang Học Vụ VKU, câu trả lời cho thắc mắc của bạn như sau:
+
+1.  **Về quyền đăng ký học cải thiện:**
+    **Có**, nếu điểm của bạn ở mức **D hoặc D+**, bạn hoàn toàn có quyền đăng ký **học cải thiện**.
+
+2.  **Cách tính điểm CPA (Điểm trung bình tích lũy):**
+    Khi bạn học cải thiện, phần mềm quản lý đào tạo của trường sẽ tự động **chọn điểm cao nhất** giữa các lần học để tính vào CPA.
+    *   *Lưu ý:* Điểm D hoặc D+ cũ sẽ không đè nặng lên tấm bằng tốt nghiệp của bạn nếu bạn đạt điểm cao hơn trong lần học cải thiện.
+
+*(Tham khảo thêm: Nếu bạn bị điểm F, bạn cũng có thể đăng ký học lại vào các học kỳ chính tiếp theo hoặc Học kỳ hè để bù đắp tín chỉ.)*","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.9887,0.3333,0.9466,0.6834,0.7380
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_07,Standard,campus_vku,Gần ngày thi mà bị ốm nặng hoặc suy sụp tinh thần thì làm thủ tục xin hoãn thi tại VKU như thế nào?,"Sinh viên đến Trạm Y tế trường VKU (hoặc cơ sở y tế quận/huyện trở lên) xin giấy xác nhận tình trạng sức khỏe, sau đó nộp đơn xin hoãn thi kèm giấy xác nhận tại Phòng Đào tạo (Tòa nhà Hành chính) trước giờ thi hoặc chậm nhất 02 ngày làm việc sau buổi thi. Điểm sẽ được bảo lưu sang đợt thi bù sớm nhất.","Chào bạn, khi gặp tình trạng ốm nặng hoặc suy sụp tinh thần gần ngày thi, bạn **không nên cố gắng vào phòng thi** để tránh nhận điểm 0 oan uổng. Thay vào đó, bạn có thể làm thủ tục **xin hoãn thi** theo các bước sau:
+
+1.  **Xin giấy xác nhận sức khỏe:** Đến Trạm Y tế trường VKU hoặc các cơ sở y tế quận/huyện trở lên để lấy giấy xác nhận tình trạng sức khỏe.
+2.  **Nộp đơn xin hoãn thi:** Mang đơn kèm giấy xác nhận nộp tại **Phòng Đào tạo (Tòa nhà Hành chính)**.
+    *   **Thời hạn nộp:** Trước giờ thi hoặc chậm nhất là **02 ngày làm việc** sau buổi thi.
+
+Sau khi hoàn tất thủ tục, điểm của bạn sẽ được **bảo lưu sang đợt thi bù sớm nhất**.
+
+Chúc bạn sớm hồi phục sức khỏe!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.9664,0.8057,0.8597
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_08,Standard,campus_vku,Quy chế bảo lưu kết quả học tập (nghỉ học tạm thời) tại VKU cho phép nghỉ tối đa bao lâu?,Quy chế VKU cho phép sinh viên xin nghỉ học tạm thời (bảo lưu kết quả) từ 1 đến 2 học kỳ chính khi gặp biến cố gia đình hoặc sức khỏe suy kiệt cần điều trị. Toàn bộ số tín chỉ và điểm số đã tích lũy trước đó được giữ nguyên vẹn 100%.,"Theo tài liệu cẩm nang của VKU, sinh viên có quyền xin nghỉ học tạm thời (bảo lưu kết quả) từ **1 đến 2 học kỳ chính**.
+
+Trong thời gian này, toàn bộ số tín chỉ và điểm số đã tích lũy trước đó sẽ được nhà trường giữ nguyên vẹn 100%.","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU",0.9836,0.6667,0.9827,0.8458,0.8697
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_09,Standard,campus_vku,Sinh viên trường VKU bị cảnh báo học vụ tối đa bao nhiêu lần thì bị xem xét buộc thôi học?,"Nhà trường cho phép tối đa 04 lần cảnh báo học vụ trong toàn bộ khóa học, và chỉ khi sinh viên bị cảnh báo học vụ quá 2 lần liên tiếp thì mới bị đưa vào danh sách xem xét buộc thôi học.","Theo quy chế của trường VKU, sinh viên bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo học vụ **quá 2 lần liên tiếp**.
+
+Lưu ý thêm: Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn bộ khóa học.",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,1.0000,1.0000,0.9745,0.7912,0.9414
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_10,Standard,campus_vku,Ngưỡng điểm trung bình học kỳ hoặc CPA như thế nào thì sinh viên VKU bị cảnh báo học vụ?,"Sinh viên bị cảnh báo học vụ nếu điểm trung bình học kỳ dưới 0.8 (đối với học kỳ đầu tiên) hoặc dưới 1.0 (đối với các học kỳ tiếp theo); hoặc điểm tích lũy CPA dưới 1.2 (năm thứ nhất), dưới 1.4 (năm thứ hai), dưới 1.6 (năm thứ ba).","Theo quy chế của trường VKU, sinh viên sẽ bị cảnh báo học vụ khi đạt một trong các ngưỡng điểm sau:
+
+**1. Điểm trung bình học kỳ:**
+*   **Học kỳ đầu:** Dưới **0.8**.
+*   **Các học kỳ sau:** Dưới **1.0**.
+
+**2. Điểm tích lũy CPA (Cumulative Point Average):**
+*   **Năm 1:** Dưới **1.2**.
+*   **Năm 2:** Dưới **1.4**.
+*   **Năm 3:** Dưới **1.6**.
+
+*Lưu ý: Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn khóa. Bạn chỉ bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo quá 2 lần liên tiếp.*","Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",0.9518,0.6667,0.9820,0.7468,0.8368
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_11,Standard,campus_vku,"Khi đang bị cảnh báo học vụ tại VKU, sinh viên nên đăng ký bao nhiêu tín chỉ và cần đạt điểm bao nhiêu để thoát cảnh báo?","Ở kỳ gỡ cảnh báo, sinh viên chỉ nên đăng ký ở mức tối thiểu cho phép từ 12 đến 14 tín chỉ (chiến thuật co cụm tín chỉ), ưu tiên học lại 1-2 môn điểm F để kéo CPA nhanh nhất. Sinh viên chỉ cần đạt điểm trung bình học kỳ tới từ 2.0 trở lên là chính thức thoát khỏi diện cảnh báo học vụ.","Chào bạn, dựa trên tài liệu cẩm nang của VKU, đây là thông tin chính xác cho bạn:
+
+1.  **Số tín chỉ nên đăng ký:** Bạn chỉ nên đăng ký ở mức tối thiểu cho phép, khoảng **12 đến 14 tín chỉ**. Việc đăng ký quá nhiều môn (20-22 TC) sẽ gây quá tải và làm tăng nguy cơ rớt tiếp.
+2.  **Điểm cần đạt để thoát cảnh báo:** Bạn cần đạt điểm trung bình học kỳ tới từ **2.0 trở lên** là chính thức thoát khỏi diện cảnh báo an toàn.
+
+Chúc bạn bình tĩnh và có một kỳ học hiệu quả!",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,0.7536,1.0000,0.9514,0.5833,0.8221
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_12,Standard,campus_vku,Nếu đến hạn nộp học phí mà gia đình chưa kịp xoay tiền thì làm đơn xin gia hạn ở đâu và được gia hạn bao lâu?,"Sinh viên tải mẫu Đơn xin gia hạn nộp học phí, nêu rõ lý do và cam kết thời hạn, sau đó nộp tại Phòng Kế hoạch - Tài chính (Phòng A102 - Tòa nhà Hành chính) hoặc Phòng Công tác sinh viên (CTSV) trước hạn chót ít nhất 03 ngày. Nhà trường thường hỗ trợ gia hạn từ 01 đến 02 tháng hoặc trước tuần thi 1 tuần, đảm bảo mở khóa thẻ dự thi cho sinh viên.","Chào bạn, để được đi thi bình thường khi chưa kịp nộp học phí, bạn cần thực hiện các bước sau:
+
+**1. Nộp đơn ở đâu?**
+Bạn cần mang đơn xin gia hạn nộp trực tiếp tại một trong hai địa chỉ sau (trước hạn chót ít nhất 03 ngày):
+*   **Phòng Kế hoạch - Tài chính:** Phòng A102 - Tòa nhà Hành chính VKU.
+*   **Phòng Công tác sinh viên (CTSV).**
+
+**2. Được gia hạn bao lâu?**
+Nhà trường thường hỗ trợ gia hạn thêm từ **01 đến 02 tháng**, hoặc tối đa là **trước tuần thi 1 tuần**.
+
+*Lưu ý: Trong đơn, bạn cần trình bày trung thực hoàn cảnh khó khăn và cam kết mốc thời gian cụ thể sẽ hoàn thành học phí. Sau khi được phê duyệt, hệ thống sẽ mở khóa thẻ dự thi cho bạn.*","Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.9674,0.7581,0.8480
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_13,Standard,campus_vku,Điều kiện để nhận Học bổng Khuyến khích học tập (KKHT) của trường VKU là gì?,"Nhà trường trích tối thiểu 8% nguồn thu học phí để trao học bổng KKHT mỗi kỳ cho sinh viên có kết quả học tập từ loại Khá trở lên (GPA >= 2.5), kết quả rèn luyện từ loại Khá trở lên và không bị rớt (điểm F) bất kỳ môn học nào trong kỳ xét học bổng.","Theo tài liệu cẩm nang VKU, điều kiện để nhận Học bổng Khuyến khích học tập (KKHT) là:
+
+1.  Có kết quả học tập từ loại **Khá trở lên** (GPA $\ge$ 2.5).
+2.  **Không bị rớt môn nào** trong học kỳ đó.
+
+*(Lưu ý: Mức học bổng Giỏi và Xuất sắc có thể bao trọn 100% học phí của cả kỳ).*",Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU,0.9534,1.0000,0.7425,0.6125,0.8271
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_14,Standard,campus_vku,Sinh viên thuộc những đối tượng nào được miễn giảm từ 50% đến 100% học phí tại VKU?,"Sinh viên thuộc diện hộ nghèo, hộ cận nghèo, mồ côi cả cha lẫn mẹ, con thương binh bệnh binh hoặc người dân tộc thiểu số vùng có điều kiện kinh tế đặc biệt khó khăn sẽ được nộp hồ sơ tại Phòng Công tác sinh viên (CTSV) vào đầu năm học để được xét miễn giảm từ 50% đến 100% học phí.","Theo tài liệu cẩm nang VKU, các đối tượng sinh viên được miễn, giảm học phí từ 50% đến 100% bao gồm:
+
+*   Hộ nghèo
+*   Cận nghèo
+*   Mồ côi
+*   Con thương binh, bệnh binh
+*   Người dân tộc thiểu số
+
+*(Lưu ý: Bạn cần nộp hồ sơ đầu năm học tại Phòng Công tác sinh viên (CTSV) để được xét duyệt theo quy định nhà nước).*",Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU,0.9476,1.0000,0.9625,0.7913,0.9254
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_15,Standard,emergency,Số điện thoại Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần của Bộ Y tế là gì và trực vào khung giờ nào?,"Số điện thoại Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần (Bộ Y tế) là 1900.599.958 (hoặc đầu số miễn cước 1800.599.958). Tổng đài hoạt động trực 24/24 giờ tất cả các ngày trong tuần, kể cả ngày nghỉ lễ và nửa đêm.","Số điện thoại của Tổng đài Quốc gia Bảo vệ Sức khỏe Tinh thần (Bộ Y tế) là **1900.599.958** (hoặc đầu số miễn cước **1800.599.958**).
+
+Tổng đài trực **24/24 giờ** (tất cả các ngày trong tuần, kể cả nửa đêm và ngày nghỉ lễ).",Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng,0.9880,1.0000,1.0000,0.9697,0.9894
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_16,Standard,emergency,Đường dây Nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là gì và hỗ trợ trong khung giờ nào?,"Đường dây nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là 096.306.1414, hoạt động trực từ 13h00 đến 20h30 hàng ngày, chuyên hỗ trợ người trẻ và sinh viên đang cô độc, trầm cảm nặng hoặc khủng hoảng tâm lý.",Đường dây Nóng Cứu trợ Khủng hoảng Ngày Mai có số điện thoại là **096.306.1414** và hỗ trợ trong khung giờ **từ 13h00 đến 20h30 hàng ngày**.,Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng,0.9800,1.0000,0.9897,0.6644,0.9085
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_17,Standard,emergency,Nếu phát hiện bạn cùng phòng KTX có hành vi tự hại hoặc nói về cái chết thì cần xử lý thế nào?,"Cần thực hiện 4 bước khẩn cấp: 1. Tuyệt đối không để bạn ấy ở một mình; 2. Lập tức cất giấu các vật dụng nguy hiểm (dao kéo, thuốc men, hóa chất); 3. Lắng nghe không phán xét, ngồi cạnh trấn an và cùng thở; 4. Báo ngay cho Thầy/Cô trực KTX hoặc gọi đường dây nóng trường VKU 0236.3667.113 để được y tế hỗ trợ kịp thời.","Khi phát hiện bạn cùng phòng KTX có hành vi tự hại hoặc nói về cái chết, bạn cần thực hiện ngay 4 bước sau:
+
+1. **Không để bạn ấy ở một mình:** Hãy luôn ngồi cạnh và ở bên bạn ấy.
+2. **Cất giấu vật dụng nguy hiểm:** Lập tức di dời dao kéo, vật sắc nhọn, thuốc men hoặc chất độc hại ra khỏi tầm mắt.
+3. **Lắng nghe không phán xét:** Tránh nói những câu sáo rỗng như ""nghĩ tích cực lên"". Hãy vỗ nhẹ vai và nói: *""Tao ở đây với mày. Mày không phải đối mặt với chuyện này một mình. Hãy thở cùng tao.""*
+4. **Báo ngay cho Nhà trường:** Gọi ngay cho Thầy/Cô trực Ký túc xá hoặc đường dây nóng trường VKU: **0236.3667.113** để được hỗ trợ kịp thời.",Các Số Điện Thoại Cứu Trợ Tâm Lý 24/7 Khi Khủng Hoảng | Nguyên Tắc An Toàn & Hỗ Trợ Khi Bạn Thấy Tuyệt Vọng | Nguyên Tắc An Toàn & Hỗ Trợ Khi Bạn Thấy Tuyệt Vọng,0.9708,0.3333,0.9807,0.7783,0.7658
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_18,Standard,exercises,Kỹ thuật hít thở 4-7-8 được thực hiện theo các bước chi tiết như thế nào?,Kỹ thuật thở 4-7-8 gồm 3 bước: 1. Hít vào bằng mũi sâu xuống bụng đếm thầm 4 giây; 2. Giữ yên hơi thở trong lồng ngực đếm thầm 7 giây; 3. Mở nhẹ môi thở ra từ từ bằng miệng tạo tiếng phù đếm thầm 8 giây. Lặp lại chu trình này đúng 4 lần liên tục để làm chậm nhịp tim và hạ căng thẳng.,"Chào bạn, kỹ thuật hít thở 4-7-8 được thực hiện theo các bước chi tiết sau:
+
+**1. Tư thế chuẩn bị:**
+*   Ngồi thẳng lưng thư giãn, hai chân đặt phẳng trên sàn, hai tay buông nhẹ trên đùi.
+*   Đặt đầu lưỡi nhẹ nhàng tựa vào vòm họng ngay sau hai răng cửa trên và giữ yên vị trí này suốt bài tập.
+
+**2. Thực hiện 4 chu kỳ thở liên tục:**
+*   **Hít vào (4 giây):** Khép nhẹ môi, hít một hơi êm dịu và sâu bằng mũi, để không khí làm căng phồng bụng dưới.
+*   **Giữ hơi (7 giây):** Giữ yên luồng hơi trong lồng ngực, thả lỏng cơ mặt, không gồng cổ hay nghiến răng.
+*   **Thở ra (8 giây):** Mở nhẹ môi, thổi luồng hơi ra từ từ bằng miệng tạo thành tiếng ""phù"" êm ái.
+
+👉 **Lưu ý:** Lặp lại đúng 4 lần liên tục. Tổng thời gian chưa đầy 80 giây, giúp làm dịu tâm trí tương đương 15 phút thiền định.",Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.9957,1.0000,0.9873,0.7000,0.9207
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_19,Standard,exercises,Bài tập thở Box Breathing 4-4-4 khi ngồi học hoặc ngồi trong phòng thi thực hiện ra sao?,Bài tập thở Box Breathing 4-4-4 thực hiện bằng cách: Hít vào bằng mũi trong 4 giây – Giữ hơi thở trong 4 giây – Thở ra từ từ trong 4 giây. Bài tập này giúp giữ nhịp tim ổn định và duy trì sự tỉnh táo suốt buổi làm bài.,"Chào bạn, dựa trên tài liệu cẩm nang VKU, bài tập thở Box Breathing 4-4-4 được thực hiện như sau:
+
+**Cách thực hiện:**
+1. **Hít vào:** 4 giây
+2. **Giữ hơi:** 4 giây
+3. **Thở ra:** 4 giây
+
+**Lưu ý:**
+*   Bài tập này phù hợp khi bạn đang ngồi học hoặc trong phòng thi và cảm thấy căng thẳng nhưng không tiện nín thở lâu.
+*   Mục đích là giúp giữ nhịp tim ổn định và duy trì sự tỉnh táo suốt buổi làm bài.",Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.9941,1.0000,0.9721,0.8139,0.9450
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_20,Standard,exercises,Mẹo xả não ra giấy (Brain Dump) giúp sinh viên KTX ngủ ngon thực hiện như thế nào?,"Mẹo xả não ra giấy (Brain Dump): Để một cuốn sổ tay nhỏ và bút ngay đầu giường, dành đúng 3 phút trước khi ngủ viết ra 3 việc quan trọng nhất cần làm vào sáng hôm sau kèm thời gian. Khi mọi lo âu đã được ghi lại trên trang giấy, não bộ sẽ an tâm cho phép cơ thể chìm vào giấc ngủ.","Theo tài liệu cẩm nang VKU, mẹo ""Xả não ra giấy"" (Brain Dump) được thực hiện như sau:
+
+1.  **Chuẩn bị:** Đặt một cuốn sổ tay nhỏ và cây bút ngay đầu giường.
+2.  **Thực hiện:** Dành đúng **3 phút** để viết ra **3 việc quan trọng nhất** cần làm vào sáng mai, kèm theo thời gian cụ thể.
+3.  **Hiệu quả:** Khi mọi lo lắng (sợ ngủ quên, quên nộp bài) đã được ""lưu lại"" trên giấy, não bộ sẽ an tâm và cho phép cơ thể chìm vào giấc ngủ.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.9723,1.0000,0.9478,0.8662,0.9466
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_21,Standard,exercises,Quy tắc 20 phút cắt ánh sáng xanh trước khi đi ngủ được khuyến nghị ra sao?,"Trước giờ đi ngủ 20 đến 30 phút, bật chế độ màn hình vàng (Eye Comfort Shield hoặc Night Shift) trên điện thoại và laptop, hạ độ sáng xuống mức thấp nhất, và tuyệt đối không xem các video ngắn kích thích mạnh như TikTok hay Reels để não bộ kịp tiết hormone gây buồn ngủ tự nhiên.","Theo tài liệu cẩm nang VKU, quy tắc 20 phút cắt ánh sáng xanh trước khi đi ngủ được khuyến nghị như sau:
+
+*   **Thời điểm:** Thực hiện trước giờ đi ngủ 20 đến 30 phút.
+*   **Hành động:**
+    *   Bật chế độ màn hình vàng (Eye Comfort Shield / Night Shift) trên điện thoại và laptop.
+    *   Hạ độ sáng màn hình xuống mức thấp nhất.
+    *   **Tuyệt đối không** xem các video ngắn kích thích mạnh (như TikTok, Reels, game đối kháng) vì chúng giữ cho não bộ ở trạng thái kích động liên tục.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Thả Lỏng Cơ Thể & Đỡ Mỏi Vai Gáy Khi Ngồi Code Lâu,0.9534,0.6667,0.9505,0.8121,0.8457
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_22,Standard,exercises,"Theo chu kỳ giấc ngủ 90 phút, sinh viên nên canh thời gian ngủ là bao nhiêu tiếng?","Sinh viên nên canh thời gian ngủ theo bội số của chu kỳ 90 phút: 4.5 tiếng (3 chu kỳ), 6 tiếng (4 chu kỳ) hoặc 7.5 tiếng (5 chu kỳ). Thức dậy ở cuối chu kỳ sẽ giúp cơ thể sảng khoái, tránh bị thức giấc giữa giai đoạn ngủ sâu gây mệt mỏi.","Theo tài liệu, sinh viên nên canh giờ ngủ theo các bội số của 90 phút, cụ thể là:
+*   **4.5 tiếng** (3 chu kỳ)
+*   **6 tiếng** (4 chu kỳ)
+*   **7.5 tiếng** (5 chu kỳ)
+
+Tài liệu nhấn mạnh rằng ngủ tròn 6 tiếng sẽ giúp bạn sảng khoái hơn so với việc ngủ 6.5 tiếng nhưng bị đánh thức giữa giai đoạn ngủ sâu.",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.9789,1.0000,0.9731,0.8185,0.9426
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_23,Standard,exercises,Phương pháp 'Quy tắc 2 phút khởi động' giúp sinh viên vượt qua sự trì hoãn đồ án như thế nào?,"Thay vì đặt mục tiêu to lớn gây ngợp cho não bộ, hãy đặt mục tiêu cực kỳ nhỏ chỉ mất 2 phút khởi động như: ngồi vào bàn, mở máy tính lên và viết đúng 3 dòng ghi chú ra file. Khi rào cản ban đầu rất thấp, quán tính tâm lý sẽ tự động kéo sinh viên tiếp tục làm việc.","Theo tài liệu cẩm nang VKU, phương pháp **""Quy tắc 2 phút khởi động""** giúp sinh viên vượt qua sự trì hoãn đồ án thông qua các cơ chế sau:
+
+1.  **Giảm rào cản bắt đầu:** Thay vì đặt mục tiêu lớn (ví dụ: ""code xong toàn bộ tính năng""), bạn chỉ đặt mục tiêu cực nhỏ và dễ dàng (ví dụ: ""ngồi vào bàn, mở máy tính và viết đúng 3 dòng ghi chú"").
+2.  **Loại bỏ nỗi sợ:** Khi rào cản lúc bắt đầu cực kỳ thấp, não bộ sẽ không còn cảm thấy sợ hãi hay bị ngợp trước khối lượng công việc.
+3.  **Tạo quán tính tâm lý:** Một khi bạn đã bắt tay vào làm được 2 phút, quán tính tâm lý sẽ tự động kéo bạn tiếp tục làm việc mà không thấy gượng ép, giúp bạn thoát khỏi phản xạ né tránh (như lướt điện thoại, chơi game).",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án,0.9571,1.0000,0.9323,0.7179,0.9018
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_24,Standard,exercises,Phương pháp Pomodoro linh hoạt theo mức năng lượng lúc bình thường và lúc mệt mỏi được chia thế nào?,"Khi uể oải mệt mỏi: học 15 phút, nghỉ giải lao 5 phút (đứng dậy uống nước, vươn vai). Khi ở trạng thái bình thường: học tập trung 25 phút, nghỉ giải lao 5 phút (đi lại, hít thở sâu 4-7-8). Khi vào guồng tập trung cao (Flow): học 50 phút, nghỉ 10 phút.","Theo tài liệu cẩm nang VKU, giao thức Pomodoro linh hoạt được chia như sau:
+
+*   **Lúc uể oải, mệt mỏi:** Học **15 phút** và nghỉ **5 phút**.
+*   **Lúc bình thường:** Học **25 phút** và nghỉ **5 phút**.",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án,0.9625,1.0000,0.9676,0.6519,0.8955
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_25,Standard,exercises,Điều cấm kỵ sinh viên không nên làm trong 5 phút giải lao Pomodoro là gì?,"Điều cấm kỵ trong 5 phút giải lao là tuyệt đối không cầm điện thoại mở mạng xã hội lướt video ngắn (TikTok, Reels). Việc nạp liên tục các hình ảnh kích thích khiến mắt và não không được nghỉ ngơi, gây mệt mỏi và khó quay lại bàn học.","Theo tài liệu cẩm nang VKU, điều cấm kỵ tuyệt đối trong 5 phút giải lao Pomodoro là **cầm điện thoại mở mạng xã hội lướt video ngắn**.
+
+Việc này khiến mắt và não không được nghỉ ngơi, làm bạn thêm mệt mỏi và khó quay lại bàn học hơn. Thay vào đó, hãy để mắt và não được hoàn toàn thảnh thơi.",Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Chia Nhỏ Bài Tập & Mẹo Pomodoro Trị Trì Hoãn Đồ Án | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá,0.7427,0.6667,0.9762,0.7858,0.7929
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_26,Variant_Teencode,campus_vku,anh oi e moi bi diem F mon toan roi co bi duoi hoc ko a :((( lam sao de qua mon a,"Bị điểm F không đồng nghĩa với bị đuổi học. Theo quy chế đào tạo tín chỉ VKU, bạn chỉ cần đăng ký học lại môn đó vào học kỳ chính tiếp theo hoặc học vào học kỳ hè (học kỳ phụ) để tích lũy bù tín chỉ. Điểm mới sau khi học lại sẽ thay thế điểm cũ khi tính CPA.","Chào em, anh hiểu em đang rất lo lắng, nhưng hãy bình tĩnh nhé. Dựa trên Cẩm nang Học vụ VKU, anh trả lời em như sau:
+
+**1. Có bị đuổi học không?**
+**Không.** Theo quy chế của VKU, **điểm F không phải là dấu chấm hết**. Nhà trường luôn có các cơ chế hỗ trợ để bảo vệ quyền lợi học tập của sinh viên, em hoàn toàn có thể tiếp tục học tập bình thường.
+
+**2. Làm sao để qua môn?**
+Em có các lựa chọn sau để gỡ điểm:
+*   **Đăng ký học lại:** Em được phép đăng ký học lại môn Toán đó vào các học kỳ chính tiếp theo hoặc **Học kỳ hè** để nhanh chóng bù đắp tín chỉ.
+*   **Lợi ích khi học lại:** Khi em học lại và đạt điểm cao hơn (ví dụ: điểm B hoặc A), điểm mới này sẽ **thay thế hoàn toàn** điểm F (điểm 0) cũ. Phần mềm quản lý đào tạo sẽ tự động chọn điểm cao nhất để tính vào điểm trung bình tích lũy (CPA), giúp em không bị ảnh hưởng tiêu cực đến tấm bằng tốt nghiệp.
+
+**Lời khuyên:** Em nên ưu tiên đăng ký lại môn này sớm (có thể kết hợp với 1 môn đại cương nhẹ nhàng để cân bằng lịch học) để tăng CPA nhanh và giảm áp lực cho các kỳ sau.
+
+Chúc em bình tĩnh và cố gắng nhé!","Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU",0.8056,0.6667,0.9237,0.6507,0.7617
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_27,Variant_Teencode,campus_vku,"phong a104 o cho nao trong truong vku vay bn, vao do tam su co mat tien hay bi ghi vao hoc ba ko","Phòng tư vấn tâm lý A104 nằm tại Tầng 1, Tòa nhà Hành chính (Khu A) trường VKU (470 Trần Đại Nghĩa). Đến đây tham vấn là hoàn toàn miễn phí 100%, bảo mật tuyệt đối, không bị ghi vào học bạ hay hồ sơ sinh viên và không ảnh hưởng điểm rèn luyện.","Chào bạn, mình trả lời bạn ngay nhé:
+
+1. **Địa chỉ Phòng A104:** Nằm tại **Tầng 1, Tòa nhà Hành chính (Khu A)**, Trường VKU (470 Trần Đại Nghĩa, Q. Ngũ Hành Sơn, TP. Đà Nẵng).
+2. **Chi phí:** **Hoàn toàn miễn phí**, bạn không phải đóng bất kỳ khoản chi phí nào.
+3. **Hồ sơ học tập:** **Không bị ghi vào học bạ hay hồ sơ sinh viên**. Nội dung tham vấn được bảo mật tuyệt đối 100% và không ảnh hưởng đến điểm rèn luyện của bạn.
+
+Bạn có thể đến trực tiếp hoặc liên hệ qua số điện thoại `0236.3667.113` (Thứ 2 - Thứ 6, sáng 07h30-11h30, chiều 13h30-17h00) để được hỗ trợ nhé.",Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU | Phòng Tư Vấn Tâm Lý A104 & Trạm Y Tế VKU,0.8433,1.0000,0.9575,0.7529,0.8884
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_28,Variant_Teencode,campus_vku,"bị cảnh báo học vụ 1 lần thì có bị đuổi học luôn k ạ, kỳ sau e nên đk bao nhiêu chỉ để kéo cpa","Bị cảnh báo học vụ 1 lần hoàn toàn không bị đuổi học (nhà trường cho phép tối đa 04 lần trong khóa học, quá 2 lần liên tiếp mới xét thôi học). Ở kỳ tới, bạn nên co cụm tín chỉ chỉ đăng ký 12 đến 14 tín chỉ, ưu tiên học lại 1-2 môn điểm F và đạt điểm kỳ từ 2.0 trở lên để thoát cảnh báo an toàn.","Chào bạn, đừng quá lo lắng nhé. Dưới đây là thông tin chính xác từ cẩm nang VKU:
+
+1. **Về nguy cơ bị đuổi học:** Bạn **KHÔNG** bị đuổi học ngay khi chỉ bị cảnh báo 1 lần.
+   * Quy định của VKU: Bạn chỉ bị đưa vào danh sách xem xét buộc thôi học khi bị cảnh báo **quá 2 lần liên tiếp**.
+   * Nhà trường cho phép tối đa 04 lần cảnh báo trong toàn khóa học.
+
+2. **Về số tín chỉ đăng ký kỳ tới:**
+   * Bạn **KHÔNG NÊN** đăng ký quá nhiều môn (như 20-22 tín chỉ) vì dễ gây quá tải và thi rớt tiếp.
+   * **Lời khuyên:** Bạn chỉ nên đăng ký ở mức tối thiểu cho phép, khoảng **12 đến 14 tín chỉ**. Việc ""co cụm"" tín chỉ giúp bạn có đủ thời gian tập trung để đạt điểm cao từng môn.
+
+**Mục tiêu:** Bạn chỉ cần đạt điểm trung bình học kỳ tới từ **2.0 trở lên** là chính thức thoát khỏi diện cảnh báo an toàn. Hãy chủ động gặp Thầy/Cô Cố vấn học tập (CVHT) hoặc Phòng Công tác sinh viên để được tư vấn cụ thể nhé!",Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU | Lộ Trình Gỡ Cảnh Báo Học Vụ An Toàn Tại VKU,0.8438,1.0000,0.7885,0.6853,0.8294
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_29,Variant_Teencode,campus_vku,nha e kho khan chua kip dong hoc phi gio e muon xin hoan nop de dc thi thi lam ntn a,"Bạn tải mẫu Đơn xin gia hạn nộp học phí, trình bày hoàn cảnh khó khăn và cam kết hạn nộp, sau đó nộp tại Phòng Kế hoạch - Tài chính (Phòng A102 Tòa nhà Hành chính) hoặc Phòng CTSV trước hạn đóng học phí ít nhất 03 ngày để được gia hạn 1-2 tháng và mở thẻ dự thi bình thường.","Chào em, trường hợp của em hoàn toàn có thể được hỗ trợ để đi thi bình thường. Em hãy thực hiện theo 4 bước sau:
+
+1. **Tải mẫu đơn:** Truy cập trang web Phòng Công tác sinh viên hoặc Phòng Kế hoạch - Tài chính VKU để tải ""Đơn xin gia hạn nộp học phí"".
+2. **Điền đơn:** Nêu rõ lý do khó khăn và cam kết mốc thời gian cụ thể sẽ hoàn thành học phí (nhà trường thường hỗ trợ gia hạn thêm 01-02 tháng hoặc trước tuần thi 1 tuần).
+3. **Nộp đơn:** Mang đơn nộp trực tiếp tại **Phòng Kế hoạch - Tài chính (Phòng A102 - Tòa nhà Hành chính VKU)** hoặc **Phòng Công tác sinh viên (CTSV)**.
+   * *Lưu ý quan trọng:* Phải nộp **trước hạn chót nộp học phí ít nhất 03 ngày**.
+4. **Kết quả:** Sau khi được phê duyệt, hệ thống quản trị đào tạo sẽ mở khóa thẻ dự thi, em sẽ được vào phòng thi bình thường.
+
+Em hãy chủ động làm thủ tục sớm để không ảnh hưởng đến lịch thi nhé!","Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Hướng Dẫn Xin Gia Hạn Học Phí & Học Bổng VKU | Cẩm Nang Học Vụ VKU: Điểm F, Thi Lại, Hoãn Thi & Bảo Lưu",1.0000,0.6667,0.8287,0.7070,0.8006
+qwen3.8-27b_temp0_2026-11-28_16h25,2026-11-28 16:31:41,TC_RAG_30,Variant_Teencode,exercises,đêm nằm cứ bị overthinking trằn trọc ko ngủ dc thì có bài tập thở hay mẹo gì làm dịu nhanh ko bot,"Bạn có thể áp dụng 2 cách: 1. Bài tập thở 4-7-8 (hít vào 4 giây bằng mũi, giữ hơi 7 giây, thở ra 8 giây bằng miệng, lặp lại 4 lần liên tục để làm chậm nhịp tim); 2. Mẹo xả não ra giấy Brain Dump (dành 3 phút viết 3 việc cần làm sáng mai ra giấy để xả âu lo). Nếu trằn trọc quá 20 phút, hãy ngồi dậy uống ngụm nước ấm nhỏ rồi mới nằm lại.","Chào bạn, việc trằn trọc do suy nghĩ quá nhiều (overthinking) là rất phổ biến. Dựa trên cẩm nang VKU, bạn có thể áp dụng ngay 2 cách sau để làm dịu nhanh:
+
+**1. Bài tập thở 4-7-8 (Hiệu quả trong chưa đầy 80 giây)**
+Đây là bài tập giúp hạ căng thẳng và dịu nhịp tim nhanh chóng:
+*   **Tư thế:** Ngồi thẳng lưng thư giãn, hai chân đặt phẳng, tay buông nhẹ trên đùi. Đặt đầu lưỡi tựa vào vòm họng sau hai răng cửa trên.
+*   **Thực hiện 4 chu kỳ liên tục:**
+    1.  **Hít vào** bằng mũi, đếm thầm 1-2-3-4 (hơi sâu xuống bụng).
+    2.  **Giữ hơi**, đếm thầm từ 1 đến 7 (thả lỏng cơ mặt, không gồng cổ).
+    3.  **Thở ra** bằng miệng, đếm thầm từ 1 đến 8 (thổi nhẹ tạo tiếng ""phù"", tưởng tượng đang thổi bay áp lực).
+
+**2. Quy tắc vàng khi trằn trọc quá 20 phút**
+*   Nếu đã nằm trên giường hơn 20 phút mà vẫn không ngủ được, **đừng cố ép mình nhắm mắt** và **tuyệt đối không cầm điện thoại**.
+*   Hãy **ngồi dậy**, bước ra khỏi giường.
+*   Bạn có thể uống một ngụm nước ấm nhỏ hoặc thực hiện bài tập thở 4-7-8 tại bàn học.
+*   Chỉ quay lại giường khi cảm thấy mí mắt trĩu nặng.
+
+**Mẹo bổ trợ: ""Xả não ra giấy"" (Brain Dump)**
+*   Để một cuốn sổ nhỏ và bút ngay đầu giường.
+*   Dành 3 phút viết ra 3 việc quan trọng nhất cần làm sáng mai kèm thời gian.
+*   Việc này giúp não ""lưu lại"" lo lắng, từ đó an tâm cho phép cơ thể chìm vào giấc ngủ.
+
+Chúc bạn sớm có giấc ngủ ngon!",Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bí Quyết Ngủ Ngon Cho Sinh Viên Ký Túc Xá | Bài Tập Thở 4-7-8 Dịu Nhịp Tim & Hạ Căng Thẳng Nhanh,0.7997,0.3333,0.7958,0.5327,0.6154
